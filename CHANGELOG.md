@@ -6,6 +6,8 @@ Write changes under **Unreleased** as they're made. `scripts/version.sh <version
 
 ## [Unreleased]
 
+## [0.5.1] - 2026-12-31
+
 ### Fixed
 
 - The agent's Docker image for ARM machines, like a Raspberry Pi, held the Intel build and didn't start. The 0.5.0 image has this problem; the 0.5.0 image for Intel and AMD machines is fine.

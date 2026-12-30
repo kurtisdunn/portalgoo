@@ -107,7 +107,7 @@ Before you open Portalgoo to anything beyond your own network, put it behind HTT
 In **Settings > Machines**, choose **Add a machine**. Portalgoo gives you a token, the file to download and the command to run, filled in for that machine. On Linux it looks like this:
 
 ```bash
-tar xzf portalgoo-agent-0.5.0-linux-amd64.tar.gz
+tar xzf portalgoo-agent-0.5.1-linux-amd64.tar.gz
 sudo ./portalgoo-agent/install.sh --server http://192.168.1.10:3010 --token hgr_ag_...
 ```
 
