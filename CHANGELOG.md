@@ -6,7 +6,7 @@ Write changes under **Unreleased** as they're made. `scripts/version.sh <version
 
 ## [Unreleased]
 
-## [0.5.0] - 2026-12-30
+## [0.5.0] - 2026-12-31
 
 The first public release: the dashboard, the agent, history, alerts and the status page.
 

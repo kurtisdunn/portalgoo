@@ -19,3 +19,7 @@ updates:
   - package-ecosystem: docker
     directory: /docker
     schedule: { interval: monthly }
+    # Node majors are moved by hand, with package.json and CI: the image gets pnpm from Corepack, which Node 25 dropped.
+    ignore:
+      - dependency-name: node
+        update-types: [version-update:semver-major]
