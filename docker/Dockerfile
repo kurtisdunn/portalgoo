@@ -1,6 +1,6 @@
 # Portalgoo: web + worker in one image (SPEC.md, Deployment). Build from the repo root:
 #   docker build -f docker/Dockerfile -t portalgoo .
-FROM node:22-alpine AS base
+FROM node:26-alpine AS base
 RUN corepack enable && corepack prepare pnpm@9.1.0 --activate
 
 FROM base AS build
@@ -15,7 +15,7 @@ RUN pnpm --filter web build && pnpm --filter worker build && pnpm --filter @port
 RUN mkdir /plugins-out && tar -C /src --exclude=node_modules --exclude=src --exclude='*.test.ts' \
       --exclude=package.json --exclude=tsconfig.json --exclude=vitest.config.ts -cf - plugins | tar -C /plugins-out -xf -
 
-FROM node:22-alpine AS runtime
+FROM node:26-alpine AS runtime
 RUN apk add --no-cache tini && addgroup -g 1000 portalgoo 2>/dev/null; adduser -D -u 1000 -G $(getent group 1000 | cut -d: -f1) portalgoo 2>/dev/null; true
 ENV NODE_ENV=production NEXT_TELEMETRY_DISABLED=1 PORT=3000 HOSTNAME=0.0.0.0 \
     PORTALGOO_CONFIG_DIR=/config DATABASE_URL=file:/data/portalgoo.db PORTALGOO_BUILTIN_THEMES_DIR=/app/themes \
