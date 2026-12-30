@@ -1,0 +1,25 @@
+{
+  "name": "worker",
+  "version": "0.0.0",
+  "license": "AGPL-3.0-only",
+  "private": true,
+  "type": "module",
+  "scripts": {
+    "dev": "tsx watch --env-file-if-exists=../web/.env.local src/index.ts",
+    "start": "node dist/worker.mjs",
+    "build": "esbuild src/index.ts --bundle --platform=node --target=node22 --format=esm --outfile=dist/worker.mjs --external:better-sqlite3 --external:pg --external:mysql2 --external:pino --external:chokidar --external:kysely --external:pg-native --banner:js=\"import { createRequire } from 'node:module'; const require = createRequire(import.meta.url);\"",
+    "typecheck": "tsc -p .",
+    "test": "vitest run"
+  },
+  "dependencies": {
+    "@portalgoo/core": "workspace:*",
+    "@portalgoo/db": "workspace:*",
+    "@portalgoo/integrations": "workspace:*",
+    "@portalgoo/plugins-bundled": "workspace:*",
+    "pino": "^10.4.0"
+  },
+  "devDependencies": {
+    "esbuild": "^0.28.2",
+    "zod": "^4.6.7"
+  }
+}

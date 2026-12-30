@@ -1,0 +1,19 @@
+{
+  "allowlist_external_dirs": ["/config/www", "/media"],
+  "allowlist_external_urls": [],
+  "components": ["automation", "light", "person", "update", "api", "http"],
+  "config_dir": "/config",
+  "elevation": 20,
+  "latitude": 0,
+  "location_name": "Home",
+  "longitude": 0,
+  "time_zone": "Etc/UTC",
+  "unit_system": { "length": "km", "mass": "g", "temperature": "°C", "volume": "L" },
+  "version": "2026.11.3",
+  "whitelist_external_dirs": ["/config/www", "/media"],
+  "state": "RUNNING",
+  "safe_mode": false,
+  "currency": "EUR",
+  "country": "GB",
+  "language": "en"
+}

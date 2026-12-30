@@ -1,0 +1,66 @@
+{
+  "meta": {
+    "rc": "ok"
+  },
+  "data": [
+    {
+      "name": "Office AP",
+      "model": "U6LR",
+      "type": "uap",
+      "state": 1,
+      "version": "6.6.77",
+      "upgradable": true,
+      "uptime": 86400,
+      "num_sta": 18,
+      "system-stats": {
+        "cpu": "3.0",
+        "mem": "40.1"
+      },
+      "satisfaction": 96
+    },
+    {
+      "name": "Gateway",
+      "model": "UDMPRO",
+      "type": "udm",
+      "state": 1,
+      "version": "4.1.13",
+      "upgradable": false,
+      "uptime": 1209600,
+      "num_sta": 54,
+      "system-stats": {
+        "cpu": "11.2",
+        "mem": "48.0"
+      },
+      "temperatures": [
+        {
+          "name": "CPU",
+          "value": 51.5
+        },
+        {
+          "name": "Local",
+          "value": 44.0
+        }
+      ]
+    },
+    {
+      "name": "Garden AP",
+      "model": "U6M",
+      "type": "uap",
+      "state": 1,
+      "version": "6.6.77",
+      "upgradable": false,
+      "uptime": 3600,
+      "num_sta": 2
+    },
+    {
+      "name": "Desk switch",
+      "model": "USMINI",
+      "type": "usw",
+      "state": 1,
+      "version": "2.1.6",
+      "upgradable": false,
+      "uptime": 600000,
+      "num_sta": 4
+    }
+  ]
+}

@@ -1,0 +1,17 @@
+{
+  "data": [
+    { "id": "node/pve1", "type": "node", "node": "pve1", "status": "online", "cpu": 0.12, "maxcpu": 8, "mem": 12884901888, "maxmem": 34359738368, "disk": 21474836480, "maxdisk": 107374182400, "uptime": 864000 },
+    { "id": "node/pve2", "type": "node", "node": "pve2", "status": "online", "cpu": 0.36, "maxcpu": 4, "mem": 4294967296, "maxmem": 17179869184, "disk": 10737418240, "maxdisk": 53687091200, "uptime": 432000 },
+    { "id": "node/pve3", "type": "node", "node": "pve3", "status": "offline", "maxcpu": 4, "maxmem": 8589934592 },
+    { "id": "qemu/100", "type": "qemu", "vmid": 100, "name": "homeassistant", "node": "pve1", "status": "running", "cpu": 0.05, "maxcpu": 2, "mem": 2147483648, "maxmem": 4294967296, "template": 0 },
+    { "id": "qemu/101", "type": "qemu", "vmid": 101, "name": "win11", "node": "pve1", "status": "stopped", "cpu": 0, "maxcpu": 4, "mem": 0, "maxmem": 8589934592, "template": 0 },
+    { "id": "qemu/9000", "type": "qemu", "vmid": 9000, "name": "debian-template", "node": "pve2", "status": "stopped", "template": 1 },
+    { "id": "lxc/200", "type": "lxc", "vmid": 200, "name": "pihole", "node": "pve2", "status": "running", "cpu": 0.01, "maxcpu": 1, "mem": 134217728, "maxmem": 536870912 },
+    { "id": "lxc/201", "type": "lxc", "vmid": 201, "name": "jellyfin", "node": "pve1", "status": "running", "cpu": 0.2, "maxcpu": 4, "mem": 1073741824, "maxmem": 4294967296 },
+    { "id": "storage/pve1/local", "type": "storage", "storage": "local", "node": "pve1", "status": "available", "shared": 0, "disk": 20000000000, "maxdisk": 100000000000 },
+    { "id": "storage/pve2/local", "type": "storage", "storage": "local", "node": "pve2", "status": "available", "shared": 0, "disk": 10000000000, "maxdisk": 50000000000 },
+    { "id": "storage/pve1/nas", "type": "storage", "storage": "nas", "node": "pve1", "status": "available", "shared": 1, "disk": 400000000000, "maxdisk": 1000000000000 },
+    { "id": "storage/pve2/nas", "type": "storage", "storage": "nas", "node": "pve2", "status": "available", "shared": 1, "disk": 400000000000, "maxdisk": 1000000000000 },
+    { "id": "sdn/pve1/localnetwork", "type": "sdn", "node": "pve1", "status": "ok", "sdn": "localnetwork" }
+  ]
+}

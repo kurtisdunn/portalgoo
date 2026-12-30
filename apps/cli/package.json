@@ -1,0 +1,25 @@
+{
+  "name": "@portalgoo/cli",
+  "version": "0.0.0",
+  "license": "AGPL-3.0-only",
+  "private": true,
+  "type": "module",
+  "bin": {
+    "portalgoo": "./src/index.ts"
+  },
+  "scripts": {
+    "typecheck": "tsc -p .",
+    "test": "vitest run",
+    "build": "esbuild src/index.ts --bundle --platform=node --target=node22 --format=esm --outfile=dist/portalgoo.mjs --external:better-sqlite3 --external:pg --external:mysql2 --external:pino --external:chokidar --external:kysely --external:pg-native --banner:js=\"import { createRequire } from 'node:module'; const require = createRequire(import.meta.url);\""
+  },
+  "dependencies": {
+    "@portalgoo/auth": "workspace:*",
+    "@portalgoo/core": "workspace:*",
+    "@portalgoo/db": "workspace:*",
+    "@portalgoo/importer-homepage": "workspace:*",
+    "@portalgoo/integrations": "workspace:*"
+  },
+  "devDependencies": {
+    "esbuild": "^0.28.2"
+  }
+}

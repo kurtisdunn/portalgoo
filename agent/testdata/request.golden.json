@@ -1,0 +1,89 @@
+{
+  "agent": {
+    "version": "0.1.0",
+    "os": "linux",
+    "arch": "amd64",
+    "hostname": "server.example.home",
+    "protocol": 1
+  },
+  "inventory": {
+    "os": "Rocky Linux",
+    "osVersion": "10.0",
+    "kernel": "6.12.0",
+    "cpuModel": "Example CPU",
+    "cores": 8,
+    "memTotal": 34359738368,
+    "bootTime": 1764500000,
+    "disks": [
+      {
+        "mount": "/",
+        "device": "/dev/nvme0n1p3",
+        "fs": "xfs",
+        "total": 500000000000
+      }
+    ],
+    "interfaces": [
+      {
+        "name": "enp3s0",
+        "mac": "02:00:00:00:00:01",
+        "addresses": [
+          "192.168.1.10/24"
+        ],
+        "speedMbps": 1000
+      }
+    ]
+  },
+  "batches": [
+    {
+      "ts": 1764590400,
+      "metrics": {
+        "cpu.percent": 12.5,
+        "mem.used": 6123456789,
+        "disk./var/lib/pgsql.used": 1000000000,
+        "container.plex.cpu_percent": 3.25,
+        "unit.br-backup.last_run": 1764559800
+      },
+      "states": {
+        "container.plex.state": "running",
+        "unit.br-backup.result": "success"
+      }
+    }
+  ],
+  "events": [
+    {
+      "kind": "starting",
+      "ts": 1764590401
+    },
+    {
+      "kind": "sleeping",
+      "ts": 1764590417
+    },
+    {
+      "kind": "run",
+      "ts": 1764590300,
+      "run": {
+        "unit": "backup",
+        "result": "success",
+        "start": 1764590000,
+        "end": 1764590300,
+        "exitCode": 0,
+        "restic": [
+          {
+            "snapshot": "01234567",
+            "filesNew": 1,
+            "filesChanged": 0,
+            "filesUnmodified": 0,
+            "filesProcessed": 9,
+            "bytesProcessed": 1000,
+            "dataAdded": 10,
+            "dataAddedPacked": 5,
+            "durationSeconds": 2.5
+          }
+        ],
+        "log": [
+          "done"
+        ]
+      }
+    }
+  ]
+}

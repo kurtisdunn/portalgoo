@@ -1,0 +1,10 @@
+name: An idea or an app to add
+description: Something Portalgoo should do or read.
+labels: [enhancement]
+body:
+  - type: textarea
+    id: need
+    attributes:
+      label: What you're trying to do
+      description: The problem first, then how you'd like it to work. For an app, link its API docs.
+    validations: { required: true }

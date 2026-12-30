@@ -1,0 +1,17 @@
+# portalgoo-agent config. Linux: /etc/portalgoo-agent.yaml. macOS: /Library/Application Support/portalgoo-agent/config.yaml.
+# Windows: C:\ProgramData\portalgoo-agent\config.yaml.
+# PORTALGOO_AGENT_SERVER, PORTALGOO_AGENT_TOKEN and PORTALGOO_AGENT_CA_FILE in the environment override server, token and caFile.
+server: https://portalgoo.example.home
+token: hgr_ag_REPLACE_WITH_THE_TOKEN_FROM_SETTINGS_HOSTS
+# caFile: /etc/portalgoo-agent/ca.crt      # for a private CA
+interval: 60s                           # how often a batch is sent
+sample: 15s                             # how often counters are read inside a batch (averaged)
+# disks: [/, /var/lib/pgsql]            # default: every real local filesystem
+containers: true                        # true, false, or a socket proxy URL like http://socket-proxy:2375
+libvirt: true                           # VM states from virsh, if installed
+# units: [backup]                       # systemd units (and their timers) to report: result, last and next run
+# collectors:                           # custom: a command printing one JSON object
+#   - name: raid
+#     command: [/usr/local/libexec/portalgoo/raid-status.sh]
+#     every: 5m
+#     timeout: 10s

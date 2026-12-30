@@ -1,0 +1,11 @@
+pnpm-lock.yaml
+.next
+node_modules
+dist
+*.md
+themes/*.css
+apps/web/src/components/ui
+config
+data
+docs/schema
+docs/*.schema.json

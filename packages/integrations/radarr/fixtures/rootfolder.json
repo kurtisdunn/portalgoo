@@ -1,0 +1,4 @@
+[
+  { "path": "/movies/", "accessible": true, "freeSpace": 212000000000, "unmappedFolders": [], "id": 1 },
+  { "path": "/movies-archive/", "accessible": true, "freeSpace": 1830000000000, "unmappedFolders": [], "id": 2 }
+]

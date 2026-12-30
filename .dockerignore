@@ -1,0 +1,15 @@
+**/node_modules
+**/.next
+**/dist
+**/.turbo
+data
+config
+**/.env*
+.git
+docker/postgres
+docker/config
+docker/data
+**/.dev
+agent/bin
+.claude
+.github

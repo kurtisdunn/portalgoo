@@ -1,0 +1,18 @@
+# yaml-language-server: $schema=../docs/schema/portalgoo.json
+# A small example install. Copy this folder to your config directory and edit.
+title: Portalgoo
+description: Everything running at home
+theme: default
+colorScheme: system
+maxColumns: 4
+auth:
+  publicView: false
+history:
+  raw: 2d
+  medium: 90d
+  long: 365d
+  postgresUnloggedRaw: true
+polling:
+  tiles: 15s
+  integrationHistory: 60s
+plugins: []

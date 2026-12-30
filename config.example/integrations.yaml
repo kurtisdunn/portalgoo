@@ -1,0 +1,18 @@
+# yaml-language-server: $schema=../docs/schema/integrations.json
+# Secrets are never written here: { secret: name } is filled from PORTALGOO_SECRET_<NAME> or Settings > Keys and passwords.
+integrations:
+  - id: sonarr
+    type: sonarr
+    host: server
+    url: http://server.example.home:8989
+    apiKey: { secret: sonarr_api_key }
+  - id: plex
+    type: plex
+    host: server
+    url: http://server.example.home:32400
+    token: { secret: plex_token }
+  - id: status-json
+    type: http-json
+    url: http://server.example.home:8080/status.json
+    fields:
+      jobs: { path: $.queue.length, label: Jobs, format: number }

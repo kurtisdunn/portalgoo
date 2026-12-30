@@ -1,0 +1,119 @@
+{
+  "$schema": "https://json-schema.org/draft/2020-12/schema",
+  "type": "object",
+  "properties": {
+    "hosts": {
+      "default": [],
+      "type": "array",
+      "items": {
+        "type": "object",
+        "properties": {
+          "id": {
+            "type": "string",
+            "pattern": "^[a-z0-9][a-z0-9-]*$"
+          },
+          "name": {
+            "type": "string",
+            "minLength": 1
+          },
+          "role": {
+            "type": "string"
+          },
+          "icon": {
+            "type": "string"
+          },
+          "agent": {
+            "default": true,
+            "type": "boolean"
+          },
+          "ping": {
+            "description": "Address to ping when the host has no agent",
+            "type": "string"
+          },
+          "gauges": {
+            "maxItems": 4,
+            "type": "array",
+            "items": {
+              "type": "string"
+            }
+          },
+          "discovery": {
+            "description": "Turn off Docker discovery for this host's containers",
+            "type": "boolean"
+          },
+          "wol": {
+            "description": "Wake-on-LAN: admins get a Wake button on the machine view",
+            "type": "object",
+            "properties": {
+              "mac": {
+                "description": "Default: the first interface the agent reported",
+                "type": "string",
+                "pattern": "^([0-9A-Fa-f]{2}[:-]){5}[0-9A-Fa-f]{2}$"
+              },
+              "broadcast": {
+                "default": "255.255.255.255",
+                "description": "Where the magic packet goes: the LAN broadcast address",
+                "type": "string"
+              },
+              "port": {
+                "default": 9,
+                "type": "integer",
+                "minimum": 1,
+                "maximum": 65535
+              }
+            },
+            "additionalProperties": false
+          },
+          "links": {
+            "default": [],
+            "type": "array",
+            "items": {
+              "type": "object",
+              "properties": {
+                "label": {
+                  "type": "string",
+                  "minLength": 1
+                },
+                "url": {
+                  "type": "string",
+                  "format": "uri"
+                }
+              },
+              "required": [
+                "label",
+                "url"
+              ],
+              "additionalProperties": false
+            }
+          },
+          "schedule": {
+            "type": "object",
+            "properties": {
+              "asleep": {
+                "description": "Times the host is off on purpose, in the server time zone",
+                "type": "array",
+                "items": {
+                  "type": "string",
+                  "pattern": "^([01]\\d|2[0-3]):[0-5]\\d-([01]\\d|2[0-4]):[0-5]\\d$"
+                }
+              },
+              "sleepsOnIdle": {
+                "description": "Any silence means asleep, not down",
+                "type": "boolean"
+              }
+            },
+            "additionalProperties": false
+          }
+        },
+        "required": [
+          "id",
+          "name"
+        ],
+        "additionalProperties": false
+      }
+    }
+  },
+  "additionalProperties": false,
+  "$id": "portalgoo/hosts.json",
+  "title": "Portalgoo hosts.yaml"
+}

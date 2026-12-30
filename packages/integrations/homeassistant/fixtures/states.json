@@ -1,0 +1,121 @@
+[
+  {
+    "entity_id": "person.alex",
+    "state": "home",
+    "attributes": { "friendly_name": "Alex", "source": "device_tracker.alex_phone" },
+    "last_changed": "2026-12-01T07:00:00+00:00",
+    "last_updated": "2026-12-01T07:00:00+00:00",
+    "context": { "id": "01J0000000000000000000001", "parent_id": null, "user_id": null }
+  },
+  {
+    "entity_id": "person.sam",
+    "state": "not_home",
+    "attributes": { "friendly_name": "Sam" },
+    "last_changed": "2026-12-01T06:00:00+00:00",
+    "last_updated": "2026-12-01T06:00:00+00:00",
+    "context": { "id": "01J0000000000000000000002", "parent_id": null, "user_id": null }
+  },
+  {
+    "entity_id": "person.jo",
+    "state": "home",
+    "attributes": { "friendly_name": "Jo" },
+    "last_changed": "2026-12-01T05:00:00+00:00",
+    "last_updated": "2026-12-01T05:00:00+00:00",
+    "context": { "id": "01J0000000000000000000003", "parent_id": null, "user_id": null }
+  },
+  {
+    "entity_id": "light.kitchen",
+    "state": "on",
+    "attributes": { "brightness": 200, "friendly_name": "Kitchen" },
+    "last_changed": "2026-12-01T07:10:00+00:00",
+    "last_updated": "2026-12-01T07:10:00+00:00",
+    "context": { "id": "01J0000000000000000000004", "parent_id": null, "user_id": null }
+  },
+  {
+    "entity_id": "light.hall",
+    "state": "off",
+    "attributes": { "friendly_name": "Hall" },
+    "last_changed": "2026-12-01T07:10:00+00:00",
+    "last_updated": "2026-12-01T07:10:00+00:00",
+    "context": { "id": "01J0000000000000000000005", "parent_id": null, "user_id": null }
+  },
+  {
+    "entity_id": "light.garage",
+    "state": "unavailable",
+    "attributes": { "friendly_name": "Garage" },
+    "last_changed": "2026-12-01T03:00:00+00:00",
+    "last_updated": "2026-12-01T03:00:00+00:00",
+    "context": { "id": "01J0000000000000000000006", "parent_id": null, "user_id": null }
+  },
+  {
+    "entity_id": "automation.morning_lights",
+    "state": "on",
+    "attributes": {
+      "id": "1",
+      "last_triggered": "2026-12-01T06:30:00+00:00",
+      "mode": "single",
+      "current": 0,
+      "friendly_name": "Morning lights"
+    },
+    "last_changed": "2026-11-20T00:00:00+00:00",
+    "last_updated": "2026-12-01T06:30:00+00:00",
+    "context": { "id": "01J0000000000000000000007", "parent_id": null, "user_id": null }
+  },
+  {
+    "entity_id": "automation.away_mode",
+    "state": "on",
+    "attributes": { "id": "2", "mode": "single", "friendly_name": "Away mode" },
+    "last_changed": "2026-11-20T00:00:00+00:00",
+    "last_updated": "2026-11-20T00:00:00+00:00",
+    "context": { "id": "01J0000000000000000000008", "parent_id": null, "user_id": null }
+  },
+  {
+    "entity_id": "automation.old_test",
+    "state": "off",
+    "attributes": { "id": "3", "mode": "single", "friendly_name": "Old test" },
+    "last_changed": "2026-11-20T00:00:00+00:00",
+    "last_updated": "2026-11-20T00:00:00+00:00",
+    "context": { "id": "01J0000000000000000000009", "parent_id": null, "user_id": null }
+  },
+  {
+    "entity_id": "update.home_assistant_core_update",
+    "state": "on",
+    "attributes": {
+      "installed_version": "2026.11.3",
+      "latest_version": "2026.12.0",
+      "title": "Home Assistant Core",
+      "friendly_name": "Home Assistant Core Update"
+    },
+    "last_changed": "2026-12-01T00:00:00+00:00",
+    "last_updated": "2026-12-01T00:00:00+00:00",
+    "context": { "id": "01J0000000000000000000010", "parent_id": null, "user_id": null }
+  },
+  {
+    "entity_id": "update.zigbee_firmware",
+    "state": "off",
+    "attributes": { "installed_version": "1.2", "latest_version": "1.2", "friendly_name": "Zigbee firmware" },
+    "last_changed": "2026-11-01T00:00:00+00:00",
+    "last_updated": "2026-11-01T00:00:00+00:00",
+    "context": { "id": "01J0000000000000000000011", "parent_id": null, "user_id": null }
+  },
+  {
+    "entity_id": "sensor.outside_temperature",
+    "state": "6.4",
+    "attributes": {
+      "unit_of_measurement": "°C",
+      "device_class": "temperature",
+      "friendly_name": "Outside temperature"
+    },
+    "last_changed": "2026-12-01T07:20:00+00:00",
+    "last_updated": "2026-12-01T07:20:00+00:00",
+    "context": { "id": "01J0000000000000000000012", "parent_id": null, "user_id": null }
+  },
+  {
+    "entity_id": "sensor.lightning_distance",
+    "state": "on",
+    "attributes": { "friendly_name": "Not a light" },
+    "last_changed": "2026-12-01T07:20:00+00:00",
+    "last_updated": "2026-12-01T07:20:00+00:00",
+    "context": { "id": "01J0000000000000000000013", "parent_id": null, "user_id": null }
+  }
+]

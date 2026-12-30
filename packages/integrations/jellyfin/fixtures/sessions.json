@@ -1,0 +1,5 @@
+[
+  { "UserName": "alex", "Client": "Jellyfin Web", "DeviceName": "Firefox", "NowPlayingItem": { "Name": "The Pilot", "SeriesName": "Example Show", "Type": "Episode" }, "PlayState": { "IsPaused": false, "PlayMethod": "DirectPlay" } },
+  { "UserName": "sam", "Client": "Jellyfin Android TV", "DeviceName": "Living room TV", "NowPlayingItem": { "Name": "An Example Film", "Type": "Movie" }, "PlayState": { "IsPaused": false, "PlayMethod": "Transcode" }, "TranscodingInfo": { "IsVideoDirect": false, "Bitrate": 8000000 } },
+  { "UserName": "alex", "Client": "Jellyfin iOS", "DeviceName": "Phone", "PlayState": { "IsPaused": false } }
+]

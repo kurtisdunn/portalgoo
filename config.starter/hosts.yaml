@@ -1,0 +1,2 @@
+# Machines Portalgoo watches: with the agent, or by ping. Add them in the setup wizard or Settings > Machines.
+hosts: []

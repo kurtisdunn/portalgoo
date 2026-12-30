@@ -1,0 +1,15 @@
+# Throwaway databases for "pnpm test:db". Ports are local only and unusual, so they don't clash with real ones.
+# Parallel runs (one per agent worktree) set PORTALGOO_TEST_PROJECT, PORTALGOO_TEST_PG_PORT and PORTALGOO_TEST_MYSQL_PORT.
+services:
+  postgres:
+    image: postgres:17
+    environment: { POSTGRES_PASSWORD: portalgoo, POSTGRES_USER: portalgoo, POSTGRES_DB: portalgoo }
+    ports: ["127.0.0.1:${PORTALGOO_TEST_PG_PORT:-55432}:5432"]
+    tmpfs: [/var/lib/postgresql/data]
+    healthcheck: { test: ["CMD", "pg_isready", "-U", "portalgoo"], interval: 1s, retries: 60 }
+  mysql:
+    image: mysql:8.4
+    environment: { MYSQL_ROOT_PASSWORD: portalgoo, MYSQL_DATABASE: portalgoo, MYSQL_USER: portalgoo, MYSQL_PASSWORD: portalgoo }
+    ports: ["127.0.0.1:${PORTALGOO_TEST_MYSQL_PORT:-53306}:3306"]
+    tmpfs: [/var/lib/mysql]
+    healthcheck: { test: ["CMD", "mysqladmin", "ping", "-h", "127.0.0.1", "-pportalgoo"], interval: 1s, retries: 90 }

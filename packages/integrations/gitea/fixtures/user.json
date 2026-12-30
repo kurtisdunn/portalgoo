@@ -1,0 +1,19 @@
+{
+  "id": 1,
+  "login": "admin",
+  "full_name": "",
+  "email": "admin@example.home",
+  "avatar_url": "https://git.example.home/avatars/1",
+  "language": "en-US",
+  "is_admin": true,
+  "last_login": "2026-12-01T07:00:00Z",
+  "created": "2025-01-01T00:00:00Z",
+  "restricted": false,
+  "active": true,
+  "prohibit_login": false,
+  "visibility": "public",
+  "followers_count": 0,
+  "following_count": 0,
+  "starred_repos_count": 0,
+  "username": "admin"
+}

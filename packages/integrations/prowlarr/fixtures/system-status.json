@@ -1,0 +1,20 @@
+{
+  "appName": "Prowlarr",
+  "instanceName": "Prowlarr",
+  "version": "1.28.2.4885",
+  "buildTime": "2024-12-15T12:00:00Z",
+  "isDebug": false,
+  "isProduction": true,
+  "isAdmin": false,
+  "isUserInteractive": false,
+  "startupPath": "/app/prowlarr/bin",
+  "appData": "/config",
+  "osName": "ubuntu",
+  "isDocker": true,
+  "branch": "master",
+  "databaseType": "postgreSQL",
+  "authentication": "forms",
+  "urlBase": "",
+  "runtimeName": ".NET",
+  "startTime": "2026-11-28T09:14:09Z"
+}

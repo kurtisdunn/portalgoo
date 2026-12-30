@@ -1,0 +1,1 @@
+{ "version": "TrueNAS-25.10.1", "buildtime": { "$date": 1762300800000 }, "hostname": "nas", "physmem": 34359738368, "model": "Intel(R) Core(TM) i3-9100 CPU @ 3.60GHz", "cores": 4, "uptime_seconds": 1209600.5, "system_serial": null, "timezone": "UTC" }

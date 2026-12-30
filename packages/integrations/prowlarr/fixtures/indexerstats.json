@@ -1,0 +1,35 @@
+{
+  "id": 1,
+  "indexers": [
+    {
+      "indexerId": 1,
+      "indexerName": "Example Indexer",
+      "averageResponseTime": 412,
+      "averageGrabResponseTime": 220,
+      "numberOfQueries": 1520,
+      "numberOfGrabs": 87,
+      "numberOfRssQueries": 900,
+      "numberOfAuthQueries": 4,
+      "numberOfFailedQueries": 12,
+      "numberOfFailedGrabs": 1,
+      "numberOfFailedRssQueries": 3,
+      "numberOfFailedAuthQueries": 0
+    },
+    {
+      "indexerId": 2,
+      "indexerName": "Second Indexer",
+      "averageResponseTime": 812,
+      "averageGrabResponseTime": 400,
+      "numberOfQueries": 610,
+      "numberOfGrabs": 23,
+      "numberOfRssQueries": 300,
+      "numberOfAuthQueries": 0,
+      "numberOfFailedQueries": 40,
+      "numberOfFailedGrabs": 2,
+      "numberOfFailedRssQueries": 10,
+      "numberOfFailedAuthQueries": 0
+    }
+  ],
+  "userAgents": [{ "userAgent": "Sonarr/4.0.12", "numberOfQueries": 1200, "numberOfGrabs": 70 }],
+  "hosts": [{ "host": "192.168.1.10", "numberOfQueries": 2130, "numberOfGrabs": 110 }]
+}

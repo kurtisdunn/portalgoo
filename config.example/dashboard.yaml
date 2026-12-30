@@ -1,0 +1,24 @@
+# yaml-language-server: $schema=../docs/schema/dashboard.json
+widgets:
+  - type: health
+    cards: [services, backups, power]
+  - type: fleet
+groups:
+  - name: Media
+    icon: play-circle
+    tiles:
+      - integration: plex
+        href: http://server.example.home:32400/web
+        fields: [streams, movies, tv]
+      - integration: sonarr
+        href: http://server.example.home:8989
+        fields: [wanted, queued, series]
+  - name: Tools
+    icon: wrench
+    tiles:
+      - integration: status-json
+        name: Jobs
+      - name: Router
+        href: https://192.168.1.1
+        icon: router
+        check: { ping: 192.168.1.1 }

@@ -1,0 +1,58 @@
+{
+  "MediaContainer": {
+    "size": 2,
+    "Metadata": [
+      {
+        "addedAt": 1700000000,
+        "duration": 6120000,
+        "key": "/library/metadata/5012",
+        "librarySectionID": "1",
+        "ratingKey": "5012",
+        "title": "Example Movie",
+        "type": "movie",
+        "viewOffset": 1203000,
+        "year": 2021,
+        "User": { "id": "1", "title": "viewer" },
+        "Player": {
+          "address": "192.168.1.50",
+          "device": "Apple TV",
+          "platform": "tvOS",
+          "product": "Plex for Apple TV",
+          "state": "playing",
+          "local": true
+        },
+        "Session": { "id": "abc123", "bandwidth": 21000, "location": "lan" },
+        "TranscodeSession": {
+          "key": "/transcode/sessions/x1",
+          "throttled": false,
+          "progress": 31.2,
+          "speed": 2.1,
+          "videoDecision": "transcode",
+          "audioDecision": "copy",
+          "protocol": "hls",
+          "container": "mpegts"
+        }
+      },
+      {
+        "addedAt": 1700000500,
+        "duration": 240000,
+        "key": "/library/metadata/9001",
+        "librarySectionID": "3",
+        "ratingKey": "9001",
+        "title": "Example Song",
+        "type": "track",
+        "viewOffset": 60000,
+        "User": { "id": "2", "title": "listener" },
+        "Player": {
+          "address": "192.168.1.51",
+          "device": "iPhone",
+          "platform": "iOS",
+          "product": "Plexamp",
+          "state": "playing",
+          "local": true
+        },
+        "Session": { "id": "def456", "bandwidth": 1411, "location": "lan" }
+      }
+    ]
+  }
+}

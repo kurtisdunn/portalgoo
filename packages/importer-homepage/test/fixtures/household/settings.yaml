@@ -1,0 +1,31 @@
+# Test fixture: a full Homepage config, with made-up names and no secrets.
+title: Home dashboard
+description: Everything running in the house
+favicon: /images/dashboard-icon-192.png
+pwa:
+  icons:
+    - src: /images/dashboard-icon-192.png
+      type: image/png
+      sizes: 192x192
+    - src: /images/dashboard-icon-512.png
+      type: image/png
+      sizes: 512x512
+color: stone
+headerStyle: clean
+statusStyle: dot
+hideVersion: true
+disableUpdateCheck: true
+disableSearchEngineIndexing: true
+target: _self
+maxGroupColumns: 5
+layout:
+  Cinema:
+    icon: mdi-play-circle-outline
+  Download bay:
+    icon: mdi-tray-arrow-down
+  House & network:
+    icon: mdi-home-outline
+  Workshop:
+    icon: mdi-hammer-wrench
+  Databases:
+    icon: mdi-database

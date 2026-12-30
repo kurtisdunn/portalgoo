@@ -1,0 +1,231 @@
+{
+  "$schema": "https://json-schema.org/draft/2020-12/schema",
+  "type": "object",
+  "properties": {
+    "title": {
+      "default": "Portalgoo",
+      "type": "string",
+      "minLength": 1
+    },
+    "description": {
+      "type": "string"
+    },
+    "icon": {
+      "description": "Path to an image in assets/, used as favicon and in the header",
+      "type": "string"
+    },
+    "theme": {
+      "default": "default",
+      "description": "A built-in theme or a file name in themes/, without .css",
+      "type": "string"
+    },
+    "colorScheme": {
+      "default": "system",
+      "type": "string",
+      "enum": [
+        "system",
+        "light",
+        "dark"
+      ]
+    },
+    "maxColumns": {
+      "default": 4,
+      "type": "integer",
+      "minimum": 1,
+      "maximum": 8
+    },
+    "auth": {
+      "default": {},
+      "type": "object",
+      "properties": {
+        "publicView": {
+          "default": false,
+          "description": "Anyone who can reach Portalgoo may view the dashboard",
+          "type": "boolean"
+        },
+        "oidc": {
+          "default": {},
+          "type": "object",
+          "properties": {
+            "enabled": {
+              "default": false,
+              "type": "boolean"
+            },
+            "name": {
+              "default": "Single sign-on",
+              "description": "Shown on the login button: \"Sign in with <name>\"",
+              "type": "string"
+            },
+            "issuer": {
+              "description": "The provider's issuer URL; Portalgoo reads <issuer>/.well-known/openid-configuration",
+              "type": "string",
+              "format": "uri"
+            },
+            "clientId": {
+              "type": "string"
+            },
+            "clientSecret": {
+              "type": "object",
+              "properties": {
+                "secret": {
+                  "type": "string",
+                  "pattern": "^[a-z0-9_]+$"
+                }
+              },
+              "required": [
+                "secret"
+              ],
+              "additionalProperties": false,
+              "description": "A secret, by name. Set it in Settings > Keys and passwords or as PORTALGOO_SECRET_<NAME>"
+            },
+            "scopes": {
+              "default": [
+                "openid",
+                "profile",
+                "email",
+                "groups"
+              ],
+              "type": "array",
+              "items": {
+                "type": "string"
+              }
+            },
+            "groupsClaim": {
+              "default": "groups",
+              "description": "The profile claim that lists the person's groups",
+              "type": "string"
+            },
+            "adminGroups": {
+              "default": [],
+              "description": "Members are admins, everyone else a viewer; checked at every sign-in",
+              "type": "array",
+              "items": {
+                "type": "string"
+              }
+            },
+            "viewerGroups": {
+              "default": [],
+              "description": "With adminGroups, the only groups allowed in. Both empty: anyone the provider signs in",
+              "type": "array",
+              "items": {
+                "type": "string"
+              }
+            }
+          },
+          "additionalProperties": false
+        }
+      },
+      "additionalProperties": false
+    },
+    "history": {
+      "default": {},
+      "type": "object",
+      "properties": {
+        "raw": {
+          "default": "2d",
+          "type": "string",
+          "pattern": "^(\\d+)(s|m|h|d|w)$",
+          "description": "A duration: a number and s, m, h, d or w"
+        },
+        "medium": {
+          "default": "90d",
+          "type": "string",
+          "pattern": "^(\\d+)(s|m|h|d|w)$",
+          "description": "A duration: a number and s, m, h, d or w"
+        },
+        "long": {
+          "default": "365d",
+          "type": "string",
+          "pattern": "^(\\d+)(s|m|h|d|w)$",
+          "description": "A duration: a number and s, m, h, d or w"
+        },
+        "postgresUnloggedRaw": {
+          "default": true,
+          "type": "boolean"
+        }
+      },
+      "additionalProperties": false
+    },
+    "polling": {
+      "default": {},
+      "type": "object",
+      "properties": {
+        "tiles": {
+          "default": "15s",
+          "type": "string",
+          "pattern": "^(\\d+)(s|m|h|d|w)$",
+          "description": "A duration: a number and s, m, h, d or w"
+        },
+        "integrationHistory": {
+          "default": "60s",
+          "type": "string",
+          "pattern": "^(\\d+)(s|m|h|d|w)$",
+          "description": "A duration: a number and s, m, h, d or w"
+        }
+      },
+      "additionalProperties": false
+    },
+    "plugins": {
+      "default": [],
+      "type": "array",
+      "items": {
+        "type": "string"
+      }
+    },
+    "discovery": {
+      "default": true,
+      "description": "Containers with portalgoo.* labels add their own tiles (Docker discovery). Turn off to use only YAML",
+      "type": "boolean"
+    },
+    "statusPage": {
+      "default": {},
+      "type": "object",
+      "properties": {
+        "enabled": {
+          "default": false,
+          "description": "Serve a status page at /status",
+          "type": "boolean"
+        },
+        "public": {
+          "default": false,
+          "description": "Anyone may open it without signing in. It shows names and states only, never numbers or addresses",
+          "type": "boolean"
+        },
+        "title": {
+          "description": "Defaults to the dashboard title plus \"status\"",
+          "type": "string"
+        },
+        "description": {
+          "type": "string"
+        },
+        "services": {
+          "default": [],
+          "description": "Integration ids to show, in this order. Their status is recorded each minute while listed",
+          "type": "array",
+          "items": {
+            "type": "string"
+          }
+        },
+        "hosts": {
+          "default": [],
+          "description": "Host ids to show, in this order",
+          "type": "array",
+          "items": {
+            "type": "string"
+          }
+        },
+        "days": {
+          "default": 90,
+          "description": "Days of history in the bars",
+          "type": "integer",
+          "minimum": 7,
+          "maximum": 365
+        }
+      },
+      "additionalProperties": false
+    }
+  },
+  "additionalProperties": false,
+  "$id": "portalgoo/portalgoo.json",
+  "title": "Portalgoo portalgoo.yaml"
+}

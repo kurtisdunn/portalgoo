@@ -1,0 +1,16 @@
+[
+  {
+    "id": 12,
+    "repository": { "id": 3, "name": "docs", "full_name": "admin/docs" },
+    "subject": {
+      "title": "Fix the backup page",
+      "url": "https://git.example.home/api/v1/repos/admin/docs/issues/4",
+      "type": "Issue",
+      "state": "open"
+    },
+    "unread": true,
+    "pinned": false,
+    "updated_at": "2026-12-01T06:00:00Z",
+    "url": "https://git.example.home/api/v1/notifications/threads/12"
+  }
+]

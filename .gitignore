@@ -1,0 +1,21 @@
+node_modules/
+.next/
+dist/
+.turbo/
+coverage/
+data/
+/config/
+.env
+.env.*
+!.env.example
+*.db
+*.db-*
+agent/bin/
+.DS_Store
+docker/config/
+docker/postgres/
+.dev/
+.dev-*.log
+# Notes and agents for one person's machine
+.claude/
+CLAUDE.local.md

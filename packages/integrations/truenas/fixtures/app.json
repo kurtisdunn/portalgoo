@@ -1,0 +1,1 @@
+[ { "name": "immich", "state": "RUNNING", "version": "1.2.3" }, { "name": "nextcloud", "state": "RUNNING", "version": "2.0.1" }, { "name": "syncthing", "state": "STOPPED", "version": "1.0.0" } ]

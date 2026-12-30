@@ -1,0 +1,4 @@
+[
+  { "path": "/tv/", "accessible": true, "freeSpace": 212000000000, "unmappedFolders": [], "id": 1 },
+  { "path": "/tv-archive/", "accessible": true, "freeSpace": 1830000000000, "unmappedFolders": [], "id": 2 }
+]

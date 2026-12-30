@@ -1,0 +1,11 @@
+# Test fixture: a full Homepage config, with made-up names and no secrets.
+- datetime:
+    text_size: sm
+    locale: en-GB
+    format:
+      weekday: short
+      day: numeric
+      month: short
+      hour: 2-digit
+      minute: 2-digit
+      hour12: false

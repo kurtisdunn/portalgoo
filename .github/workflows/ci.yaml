@@ -1,0 +1,79 @@
+# Checks on every pull request and on main. scripts/ci.sh runs the same ones locally.
+name: CI
+
+on:
+  push:
+    branches: [main]
+  pull_request:
+
+permissions:
+  contents: read
+
+concurrency:
+  group: ci-${{ github.ref }}
+  cancel-in-progress: true
+
+# Every job runs on GitHub only: a mirror on another forge (Gitea reads .github/workflows too) skips them.
+jobs:
+  checks:
+    name: Typecheck, lint, tests
+    if: github.server_url == 'https://github.com'
+    runs-on: ubuntu-latest
+    steps:
+      - uses: actions/checkout@3d3c42e5aac5ba805825da76410c181273ba90b1 # v7.0.1
+      - uses: pnpm/action-setup@73e46992e05b19abd31f2f3c20e0e7370d762115 # v6.1.1
+      - uses: actions/setup-node@8fccf151e3ba8038c300f83b40c8fd1e94f9c5ce # v7.2.0
+        with:
+          node-version: 22
+          cache: pnpm
+      # typecheck, lint, unit tests, plugin list, config reference, doc links, JSON schemas
+      - run: scripts/ci.sh
+      - run: pnpm audit --prod --audit-level high
+
+  agent:
+    name: Agent (Go)
+    if: github.server_url == 'https://github.com'
+    runs-on: ubuntu-latest
+    steps:
+      - uses: actions/checkout@3d3c42e5aac5ba805825da76410c181273ba90b1 # v7.0.1
+      - uses: actions/setup-go@d8cbb8045d7f43706b9177cceb36c1f91a6644d5 # v7.1.0
+        with:
+          go-version: stable
+          check-latest: true
+          cache-dependency-path: agent/go.sum
+      - working-directory: agent
+        run: go vet ./... && GOOS=windows go vet ./... && go test ./...
+      - working-directory: agent
+        run: go run golang.org/x/vuln/cmd/govulncheck@latest ./...
+      # The legacy macOS build must keep compiling with Go 1.20 (High Sierra); cgo is off here, so this checks the
+      # language and standard library, which is what breaks.
+      - uses: actions/setup-go@d8cbb8045d7f43706b9177cceb36c1f91a6644d5 # v7.1.0
+        with:
+          go-version: 1.20.14
+          cache: false
+      - working-directory: agent
+        run: GOTOOLCHAIN=local GOOS=darwin GOARCH=amd64 CGO_ENABLED=0 go build -o /dev/null .
+
+  databases:
+    name: Databases (SQLite, Postgres 17, MySQL 8.4)
+    if: github.server_url == 'https://github.com'
+    runs-on: ubuntu-latest
+    steps:
+      - uses: actions/checkout@3d3c42e5aac5ba805825da76410c181273ba90b1 # v7.0.1
+      - uses: pnpm/action-setup@73e46992e05b19abd31f2f3c20e0e7370d762115 # v6.1.1
+      - uses: actions/setup-node@8fccf151e3ba8038c300f83b40c8fd1e94f9c5ce # v7.2.0
+        with:
+          node-version: 22
+          cache: pnpm
+      - run: pnpm install --frozen-lockfile
+      # Starts throwaway Postgres and MySQL containers and reaches them on 127.0.0.1.
+      - run: pnpm test:db
+
+  image:
+    name: Image builds and starts
+    if: github.server_url == 'https://github.com'
+    runs-on: ubuntu-latest
+    steps:
+      - uses: actions/checkout@3d3c42e5aac5ba805825da76410c181273ba90b1 # v7.0.1
+      - run: docker build -f docker/Dockerfile -t portalgoo:ci .
+      - run: scripts/smoke.sh portalgoo:ci

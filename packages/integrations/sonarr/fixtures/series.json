@@ -1,0 +1,72 @@
+[
+  {
+    "title": "Example Show",
+    "sortTitle": "example show",
+    "status": "continuing",
+    "ended": false,
+    "network": "Example Network",
+    "year": 2019,
+    "path": "/tv/Example Show",
+    "qualityProfileId": 1,
+    "seasonFolder": true,
+    "monitored": true,
+    "tvdbId": 10293847,
+    "seriesType": "standard",
+    "rootFolderPath": "/tv/",
+    "statistics": {
+      "seasonCount": 3,
+      "episodeFileCount": 28,
+      "episodeCount": 30,
+      "totalEpisodeCount": 32,
+      "sizeOnDisk": 61203456789,
+      "percentOfEpisodes": 93.3
+    },
+    "id": 41
+  },
+  {
+    "title": "Another Show",
+    "sortTitle": "another show",
+    "status": "ended",
+    "ended": true,
+    "year": 2008,
+    "path": "/tv/Another Show",
+    "qualityProfileId": 1,
+    "seasonFolder": true,
+    "monitored": false,
+    "tvdbId": 81189,
+    "seriesType": "standard",
+    "rootFolderPath": "/tv/",
+    "statistics": {
+      "seasonCount": 5,
+      "episodeFileCount": 62,
+      "episodeCount": 62,
+      "totalEpisodeCount": 62,
+      "sizeOnDisk": 220145678901,
+      "percentOfEpisodes": 100
+    },
+    "id": 42
+  },
+  {
+    "title": "Brand New Show",
+    "sortTitle": "brand new show",
+    "status": "upcoming",
+    "ended": false,
+    "year": 2027,
+    "path": "/tv/Brand New Show",
+    "qualityProfileId": 1,
+    "seasonFolder": true,
+    "monitored": true,
+    "tvdbId": 99887766,
+    "seriesType": "standard",
+    "rootFolderPath": "/tv/",
+    "statistics": {
+      "seasonCount": 1,
+      "episodeFileCount": 0,
+      "episodeCount": 0,
+      "totalEpisodeCount": 8,
+      "sizeOnDisk": 0,
+      "percentOfEpisodes": 0
+    },
+    "id": 43
+  }
+]

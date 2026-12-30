@@ -1,0 +1,9 @@
+{
+  "ok": true,
+  "built": 1764560000,
+  "pages": 48,
+  "projects": ["portalgoo", "docs-site", "scripts"],
+  "queue": { "items": [{ "name": "rebuild", "size": 2048 }], "paused": false },
+  "size": "1250000",
+  "version": "2.3.1"
+}

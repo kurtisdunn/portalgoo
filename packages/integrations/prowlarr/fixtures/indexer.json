@@ -1,0 +1,44 @@
+[
+  {
+    "id": 1,
+    "name": "Example Indexer",
+    "enable": true,
+    "redirect": false,
+    "protocol": "torrent",
+    "privacy": "public",
+    "priority": 25,
+    "appProfileId": 1,
+    "implementation": "Cardigann",
+    "configContract": "CardigannSettings",
+    "fields": [],
+    "tags": []
+  },
+  {
+    "id": 2,
+    "name": "Second Indexer",
+    "enable": true,
+    "redirect": false,
+    "protocol": "usenet",
+    "privacy": "private",
+    "priority": 25,
+    "appProfileId": 1,
+    "implementation": "Newznab",
+    "configContract": "NewznabSettings",
+    "fields": [],
+    "tags": []
+  },
+  {
+    "id": 3,
+    "name": "Switched Off",
+    "enable": false,
+    "redirect": false,
+    "protocol": "torrent",
+    "privacy": "public",
+    "priority": 25,
+    "appProfileId": 1,
+    "implementation": "Cardigann",
+    "configContract": "CardigannSettings",
+    "fields": [],
+    "tags": []
+  }
+]

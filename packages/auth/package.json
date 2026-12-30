@@ -1,0 +1,21 @@
+{
+  "name": "@portalgoo/auth",
+  "version": "0.0.0",
+  "license": "AGPL-3.0-only",
+  "private": true,
+  "type": "module",
+  "exports": {
+    ".": "./src/index.ts"
+  },
+  "scripts": {
+    "typecheck": "tsc -p .",
+    "test": "vitest run",
+    "test:all": "bash ../db/test/with-databases.sh"
+  },
+  "dependencies": {
+    "@portalgoo/core": "workspace:*",
+    "@portalgoo/db": "workspace:*",
+    "better-auth": "1.7.29",
+    "kysely": "^0.29.9"
+  }
+}

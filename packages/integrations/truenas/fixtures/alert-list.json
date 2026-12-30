@@ -1,0 +1,6 @@
+[
+  { "uuid": "a1", "klass": "ZpoolCapacityWarning", "level": "WARNING", "dismissed": false, "formatted": "Space usage for pool \"tank\" is 60%." },
+  { "uuid": "a2", "klass": "VolumeStatus", "level": "CRITICAL", "dismissed": false, "formatted": "Pool fast state is DEGRADED: One or more devices has been removed." },
+  { "uuid": "a3", "klass": "NTPHealthCheck", "level": "WARNING", "dismissed": true, "formatted": "NTP health check failed." },
+  { "uuid": "a4", "klass": "Update", "level": "INFO", "dismissed": false, "formatted": "Update available." }
+]

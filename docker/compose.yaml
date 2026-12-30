@@ -1,0 +1,13 @@
+# Portalgoo with SQLite (the default). Create a key first:  docker run --rm ghcr.io/kurtisdunn/portalgoo portalgoo generate-key
+# Put it in a .env file next to this one as PORTALGOO_SECRET_KEY=..., then: docker compose up -d
+services:
+  portalgoo:
+    image: ghcr.io/kurtisdunn/portalgoo:latest
+    restart: unless-stopped
+    ports: ["127.0.0.1:3010:3000"]
+    environment:
+      PORTALGOO_SECRET_KEY: ${PORTALGOO_SECRET_KEY:?Set PORTALGOO_SECRET_KEY in .env}
+      PORTALGOO_PUBLIC_URL: ${PORTALGOO_PUBLIC_URL:-http://localhost:3010}
+    volumes:
+      - ./config:/config
+      - ./data:/data

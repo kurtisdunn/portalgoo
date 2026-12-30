@@ -1,0 +1,74 @@
+[
+  {
+    "Id": "8dfafdbc3a40",
+    "Names": ["/caddy"],
+    "Image": "caddy:2",
+    "ImageID": "sha256:aaa",
+    "Command": "caddy run",
+    "Created": 1764000000,
+    "Ports": [],
+    "Labels": {},
+    "State": "running",
+    "Status": "Up 3 days"
+  },
+  {
+    "Id": "9cd87474be90",
+    "Names": ["/gitea"],
+    "Image": "gitea/gitea:1.24",
+    "ImageID": "sha256:bbb",
+    "Command": "/usr/bin/entrypoint",
+    "Created": 1764000000,
+    "Ports": [],
+    "Labels": {},
+    "State": "running",
+    "Status": "Up 3 days (healthy)"
+  },
+  {
+    "Id": "3176a2479c92",
+    "Names": ["/sonarr"],
+    "Image": "lscr.io/linuxserver/sonarr",
+    "ImageID": "sha256:ccc",
+    "Command": "/init",
+    "Created": 1764000000,
+    "Ports": [],
+    "Labels": {},
+    "State": "running",
+    "Status": "Up 2 hours (unhealthy)"
+  },
+  {
+    "Id": "4cb07b47f9fb",
+    "Names": ["/old-job"],
+    "Image": "alpine",
+    "ImageID": "sha256:ddd",
+    "Command": "true",
+    "Created": 1763000000,
+    "Ports": [],
+    "Labels": {},
+    "State": "exited",
+    "Status": "Exited (0) 2 weeks ago"
+  },
+  {
+    "Id": "5ab07b47f9fc",
+    "Names": ["/flaky"],
+    "Image": "example/flaky",
+    "ImageID": "sha256:eee",
+    "Command": "run",
+    "Created": 1763000000,
+    "Ports": [],
+    "Labels": {},
+    "State": "restarting",
+    "Status": "Restarting (1) 5 seconds ago"
+  },
+  {
+    "Id": "6bc07b47f9fd",
+    "Names": ["/new"],
+    "Image": "example/new",
+    "ImageID": "sha256:fff",
+    "Command": "run",
+    "Created": 1764500000,
+    "Ports": [],
+    "Labels": {},
+    "State": "created",
+    "Status": "Created"
+  }
+]

@@ -1,0 +1,5 @@
+# What the dashboard shows: widgets across the top, then groups of tiles.
+# The fleet row shows every machine in hosts.yaml (nothing while there are none).
+widgets:
+  - type: fleet
+groups: []

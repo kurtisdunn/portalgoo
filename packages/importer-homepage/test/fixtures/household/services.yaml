@@ -1,0 +1,258 @@
+# Test fixture: a full Homepage config, with made-up names and no secrets.
+- Cinema:
+    - Plex:
+        icon: /images/icons/plex.svg
+        href: https://plex.example.home/web
+        description: Movies and TV for every screen
+        server: server
+        container: plex
+        widget:
+          type: plex
+          url: http://127.0.0.1:32400
+          key: '{{HOMEPAGE_VAR_PLEX_TOKEN}}'
+          fields: ['streams', 'movies', 'tv', 'albums']
+    - Sorter:
+        icon: /images/icons/sorter.png
+        href: https://sorter.example.home
+        description: Sorts downloads into the library
+        server: server
+        container: sorter
+        widget:
+          type: customapi
+          url: http://127.0.0.1:8787/api/v1/stats
+          headers:
+            Authorization: 'Bearer {{HOMEPAGE_VAR_SORTER_TOKEN}}'
+          refreshInterval: 60000
+          mappings:
+            - field: inRange.imported
+              label: Filed today
+              format: number
+            - field: totals.imported
+              label: Filed
+              format: number
+            - field: totals.failed
+              label: Failed
+              format: number
+            - field: totals.bytes
+              label: Moved
+              format: bytes
+
+- Download bay:
+    - Sonarr:
+        icon: sonarr.svg
+        href: https://sonarr.example.home
+        description: Finds and files TV episodes
+        server: server
+        container: sonarr
+        widget:
+          type: sonarr
+          url: http://127.0.0.1:8989
+          key: '{{HOMEPAGE_VAR_SONARR_KEY}}'
+          fields: ['queued', 'wanted', 'series']
+    - Radarr:
+        icon: radarr.svg
+        href: https://radarr.example.home
+        description: Finds and files movies
+        server: server
+        container: radarr
+        widget:
+          type: radarr
+          url: http://127.0.0.1:7878
+          key: '{{HOMEPAGE_VAR_RADARR_KEY}}'
+          fields: ['queued', 'wanted', 'missing', 'movies']
+    - Prowlarr:
+        icon: prowlarr.svg
+        href: https://prowlarr.example.home
+        description: Search sources. None set up yet
+        server: server
+        container: prowlarr
+        widget:
+          type: prowlarr
+          url: http://127.0.0.1:9696
+          key: '{{HOMEPAGE_VAR_PROWLARR_KEY}}'
+          fields: ['numberOfGrabs', 'numberOfQueries', 'numberOfFailGrabs', 'numberOfFailQueries']
+    - qBittorrent:
+        icon: qbittorrent.svg
+        href: https://qbit.example.home
+        description: Torrent downloads
+        server: server
+        container: qbittorrent
+        widget:
+          type: qbittorrent
+          url: http://127.0.0.1:8080
+          username: '{{HOMEPAGE_VAR_QBIT_USER}}'
+          password: '{{HOMEPAGE_VAR_QBIT_PASS}}'
+          fields: ['download', 'upload', 'leech', 'seed']
+    - NZBGet:
+        icon: nzbget.svg
+        href: https://nzbget.example.home
+        description: Usenet downloads
+        server: server
+        container: nzbget
+        widget:
+          type: nzbget
+          url: http://127.0.0.1:6789
+          username: '{{HOMEPAGE_VAR_NZBGET_USER}}'
+          password: '{{HOMEPAGE_VAR_NZBGET_PASS}}'
+          fields: ['rate', 'remaining', 'downloaded']
+
+- House & network:
+    - Home Assistant:
+        icon: /images/icons/homeassistant.svg
+        href: https://homeassistant.example.home
+        description: Lights, scenes and Apple Home
+        siteMonitor: http://192.168.1.20:8123
+        widget:
+          type: homeassistant
+          url: http://192.168.1.20:8123
+          key: '{{HOMEPAGE_VAR_HA_TOKEN}}'
+          custom:
+            - template: "{{ states.person|selectattr('state','equalto','home')|list|length }} / {{ states.person|list|length }}"
+              label: People home
+            - template: "{{ states.light|selectattr('state','equalto','on')|list|length }} / {{ states.light|list|length }}"
+              label: Lights on
+            - template: "{{ states.automation|selectattr('state','equalto','on')|list|length }}"
+              label: Automations
+            - template: "{{ states.update|selectattr('state','equalto','on')|list|length }}"
+              label: Updates
+    - Router:
+        icon: unifi.svg
+        href: https://router.example.home
+        description: Internet, Wi-Fi and the firewall
+        ping: 192.168.1.1
+        widget:
+          type: unifi
+          url: https://192.168.1.1
+          username: '{{HOMEPAGE_VAR_UNIFI_USER}}'
+          password: '{{HOMEPAGE_VAR_UNIFI_PASS}}'
+          fields: ['wan', 'uptime', 'lan_users', 'wlan_users']
+
+- Workshop:
+    - Handbook:
+        icon: mdi-book-open-page-variant
+        href: https://docs.example.home
+        description: Project docs, source Markdown and change history
+        server: server
+        container: docs
+        widget:
+          type: customapi
+          url: http://127.0.0.1:3011/build-status.json
+          refreshInterval: 60000
+          mappings:
+            - field: pages
+              label: Pages
+              format: number
+            - field: projects
+              label: Projects
+              format: number
+            - field: built_at
+              label: Built
+              format: relativeDate
+              style: narrow
+    - Git:
+        icon: gitea.svg
+        href: https://git.example.home
+        description: Our own Git server
+        server: server
+        container: git
+        widget:
+          type: gitea
+          url: http://127.0.0.1:3000
+          key: '{{HOMEPAGE_VAR_GITEA_TOKEN}}'
+          fields: ['repositories', 'issues', 'pulls', 'notifications']
+    - Agent:
+        icon: mdi-robot-outline
+        href: https://agent.example.home
+        description: Agent dashboard, configuration and sessions
+        server: server
+        container: agent
+    - Cockpit:
+        icon: /images/icons/cockpit.svg
+        href: https://server.example.home
+        description: Server admin and the HA VM
+        siteMonitor: https://127.0.0.1:9090
+        widget:
+          type: customapi
+          url: http://127.0.0.1:3010/images/status.json
+          refreshInterval: 60000
+          mappings:
+            - field: fleet.server.containers.running
+              label: Containers
+              format: number
+            - field: fleet.server.ha_vm
+              label: HA VM
+              format: text
+              remap:
+                - value: running
+                  to: Running
+                - value: shut off
+                  to: 'Off'
+            - field: fleet.server.load
+              label: Load
+              format: float
+
+- Databases:
+    - All databases:
+        icon: mdi-database-outline
+        href: https://git.example.home/owner/homelab/src/branch/main/docs/services/databases.md
+        description: Primary, mirrored to the NAS
+        widget:
+          type: customapi
+          url: http://127.0.0.1:3010/images/status.json
+          refreshInterval: 60000
+          mappings:
+            - field: databases.total.databases
+              label: Databases
+              format: number
+            - field: databases.total.size_bytes
+              label: Size
+              format: bytes
+            - field: databases.total.mirror
+              label: Mirror
+              format: text
+            - field: databases.total.last_backup
+              label: Backed up
+              format: relativeDate
+              style: narrow
+    - Postgres:
+        icon: postgres.svg
+        href: https://git.example.home/owner/homelab/src/branch/main/docs/services/databases.md
+        description: db.example.home:5432
+        widget:
+          type: customapi
+          url: http://127.0.0.1:3010/images/status.json
+          refreshInterval: 60000
+          mappings:
+            - field: databases.postgres.databases
+              label: Databases
+              format: number
+            - field: databases.postgres.size_bytes
+              label: Size
+              format: bytes
+            - field: databases.postgres.connections
+              label: Connections
+              format: number
+            - field: databases.postgres.tps
+              label: Transactions/s
+              format: float
+    - MySQL:
+        icon: mysql.svg
+        href: https://git.example.home/owner/homelab/src/branch/main/docs/services/databases.md
+        description: db.example.home:3306
+        widget:
+          type: customapi
+          url: http://127.0.0.1:3010/images/status.json
+          refreshInterval: 60000
+          mappings:
+            - field: databases.mysql.databases
+              label: Databases
+              format: number
+            - field: databases.mysql.size_bytes
+              label: Size
+              format: bytes
+            - field: databases.mysql.connections
+              label: Connections
+              format: number
+            - field: databases.mysql.qps
+              label: Queries/s
+              format: float

@@ -1,0 +1,204 @@
+# A release, from a pushed tag like v0.5.0 (made by scripts/version.sh; docs/releasing.md has the whole routine).
+# Run by hand from the Actions tab, it's a rehearsal: everything builds, nothing is pushed or published.
+#
+#   prepare         the tag matches apps/web/package.json, agent/VERSION and a CHANGELOG.md section
+#   agent           Linux and Windows agents, static
+#   agent-macos     macOS agents (arm64, amd64, legacy 10.13+), cgo, on a Mac
+#   images          portalgoo and portalgoo-agent for linux/amd64 and linux/arm64, pushed to ghcr.io
+#   publish         SHA256SUMS over the downloads, signed with minisign, and the release with its notes
+#
+# One secret on the repo: MINISIGN_KEY, the minisign secret key (made with `minisign -G -E -W`, so it has no password).
+name: Release
+
+on:
+  push:
+    tags: ['v*']
+  workflow_dispatch:
+
+permissions:
+  contents: read
+
+jobs:
+  prepare:
+    name: Check the version
+    if: github.server_url == 'https://github.com'
+    runs-on: ubuntu-latest
+    outputs:
+      version: ${{ steps.v.outputs.version }}
+      prerelease: ${{ steps.v.outputs.prerelease }}
+      publish: ${{ steps.v.outputs.publish }}
+    steps:
+      - uses: actions/checkout@3d3c42e5aac5ba805825da76410c181273ba90b1 # v7.0.1
+      - id: v
+        run: |
+          APP=$(node -p "require('./apps/web/package.json').version")
+          AGENT=$(tr -d '[:space:]' < agent/VERSION)
+          if [ "$GITHUB_REF_TYPE" = tag ]; then V="${GITHUB_REF_NAME#v}" PUBLISH=true; else V="$APP" PUBLISH=false; fi
+          [ "$APP" = "$V" ] || { echo "::error::apps/web/package.json says $APP, the tag says $V. Use scripts/version.sh."; exit 1; }
+          [ "$AGENT" = "$V" ] || { echo "::error::agent/VERSION says $AGENT, expected $V. Use scripts/version.sh."; exit 1; }
+          scripts/release-notes.sh "$V" > /dev/null
+          case "$V" in *-*) PRE=true ;; *) PRE=false ;; esac
+          { echo "version=$V"; echo "prerelease=$PRE"; echo "publish=$PUBLISH"; } >> "$GITHUB_OUTPUT"
+
+  agent:
+    name: Agents for Linux and Windows
+    needs: prepare
+    runs-on: ubuntu-latest
+    steps:
+      - uses: actions/checkout@3d3c42e5aac5ba805825da76410c181273ba90b1 # v7.0.1
+      - uses: actions/setup-go@d8cbb8045d7f43706b9177cceb36c1f91a6644d5 # v7.1.0
+        with:
+          go-version: stable
+          check-latest: true
+          cache-dependency-path: agent/go.sum
+      - working-directory: agent
+        env:
+          VERSION: ${{ needs.prepare.outputs.version }}
+        run: |
+          mkdir -p out
+          for t in linux windows; do
+            TARGETS=$t ./build.sh && TARGETS=$t ./package.sh
+            mv bin/release/* out/
+          done
+      - uses: actions/upload-artifact@cf430e030ddbb5b0abf93d22962f4752f3646cd9 # v7.0.2
+        with:
+          name: agent-linux-windows
+          path: agent/out/*
+          if-no-files-found: error
+      # The bare Linux binaries, for the agent image
+      - uses: actions/upload-artifact@cf430e030ddbb5b0abf93d22962f4752f3646cd9 # v7.0.2
+        with:
+          name: agent-binaries
+          path: agent/bin/portalgoo-agent-linux-*
+          if-no-files-found: error
+
+  agent-macos:
+    name: Agent for macOS
+    needs: prepare
+    runs-on: macos-latest
+    steps:
+      - uses: actions/checkout@3d3c42e5aac5ba805825da76410c181273ba90b1 # v7.0.1
+      - uses: actions/setup-go@d8cbb8045d7f43706b9177cceb36c1f91a6644d5 # v7.1.0
+        with:
+          go-version: stable
+          check-latest: true
+          cache-dependency-path: agent/go.sum
+      # The legacy build (macOS 10.13 to 12) needs Go 1.20.14 beside the current Go.
+      - name: Go 1.20.14
+        run: |
+          go install golang.org/dl/go1.20.14@latest
+          "$(go env GOPATH)/bin/go1.20.14" download
+          echo "GO120=$(go env GOPATH)/bin/go1.20.14" >> "$GITHUB_ENV"
+      - working-directory: agent
+        run: TARGETS=darwin ./build.sh && TARGETS=darwin ./package.sh
+        env:
+          VERSION: ${{ needs.prepare.outputs.version }}
+      - uses: actions/upload-artifact@cf430e030ddbb5b0abf93d22962f4752f3646cd9 # v7.0.2
+        with:
+          name: agent-macos
+          path: agent/bin/release/*.tar.gz
+          if-no-files-found: error
+
+  images:
+    name: Images
+    needs: [prepare, agent]
+    runs-on: ubuntu-latest
+    permissions:
+      contents: read
+      packages: write
+    steps:
+      - uses: actions/checkout@3d3c42e5aac5ba805825da76410c181273ba90b1 # v7.0.1
+      - uses: actions/download-artifact@9000827ccba6bdab643e8b6fd33ac0654aef8333 # v8.0.2
+        with:
+          name: agent-binaries
+          path: agent/bin
+      - id: tags
+        env:
+          V: ${{ needs.prepare.outputs.version }}
+          PRE: ${{ needs.prepare.outputs.prerelease }}
+          REGISTRY: ghcr.io/${{ github.repository_owner }}
+        run: |
+          chmod +x agent/bin/*
+          for name in portalgoo portalgoo-agent; do
+            IMG="${REGISTRY,,}/$name"
+            TAGS="$IMG:$V"
+            # A pre-release is only ever its own tag; a release also moves <major>.<minor> and latest.
+            if [ "$PRE" = false ]; then TAGS="$TAGS,$IMG:${V%.*},$IMG:latest"; fi
+            echo "${name//-/_}=$TAGS" >> "$GITHUB_OUTPUT"
+          done
+          echo "sha=$(git rev-parse --short=7 HEAD)" >> "$GITHUB_OUTPUT"
+      - uses: docker/setup-qemu-action@99012661954931238ded8c8b007157a8430204e1 # v4.4.0
+      - uses: docker/setup-buildx-action@f87e5991a6d7451dcb8d9637bfbc97413f497069 # v4.4.1
+      - uses: docker/login-action@8aa5831fb8d48d8f76594c7ddde61ae58019f550 # v4.8.0
+        if: needs.prepare.outputs.publish == 'true'
+        with:
+          registry: ghcr.io
+          username: ${{ github.actor }}
+          password: ${{ github.token }}
+      - uses: docker/build-push-action@c3c9e263c25d99ce0380d002d59b67737d91b0dc # v7.4.0
+        with:
+          context: .
+          file: docker/Dockerfile
+          platforms: linux/amd64,linux/arm64
+          push: ${{ needs.prepare.outputs.publish == 'true' }}
+          tags: ${{ steps.tags.outputs.portalgoo }}
+          build-args: |
+            VERSION=${{ needs.prepare.outputs.version }}
+            GIT_SHA=${{ steps.tags.outputs.sha }}
+      - uses: docker/build-push-action@c3c9e263c25d99ce0380d002d59b67737d91b0dc # v7.4.0
+        with:
+          context: agent
+          platforms: linux/amd64,linux/arm64
+          push: ${{ needs.prepare.outputs.publish == 'true' }}
+          tags: ${{ steps.tags.outputs.portalgoo_agent }}
+          build-args: VERSION=${{ needs.prepare.outputs.version }}
+
+  publish:
+    name: Sign and publish
+    needs: [prepare, agent, agent-macos, images]
+    runs-on: ubuntu-latest
+    permissions:
+      contents: write
+    steps:
+      - uses: actions/checkout@3d3c42e5aac5ba805825da76410c181273ba90b1 # v7.0.1
+      - uses: actions/download-artifact@9000827ccba6bdab643e8b6fd33ac0654aef8333 # v8.0.2
+        with:
+          path: artifacts
+      - name: Checksums
+        run: |
+          mkdir dist
+          find artifacts \( -name '*.tar.gz' -o -name '*.zip' \) -exec cp {} dist/ \;
+          cd dist && sha256sum -- *.tar.gz *.zip > SHA256SUMS && cat SHA256SUMS
+      - name: Sign
+        env:
+          MINISIGN_KEY: ${{ secrets.MINISIGN_KEY }}
+          V: ${{ needs.prepare.outputs.version }}
+        run: |
+          [ -n "$MINISIGN_KEY" ] || { echo "::error::Set the MINISIGN_KEY secret (docs/releasing.md, Signing)."; exit 1; }
+          sudo apt-get update -qq && sudo apt-get install -y -qq minisign
+          umask 077 && printf '%s\n' "$MINISIGN_KEY" > "$RUNNER_TEMP/minisign.key"
+          minisign -S -s "$RUNNER_TEMP/minisign.key" -m dist/SHA256SUMS -t "Portalgoo $V"
+          rm -f "$RUNNER_TEMP/minisign.key"
+          # The signature has to check out against the key in the repo, or nobody else could check it.
+          minisign -V -p minisign.pub -m dist/SHA256SUMS
+      - name: Release notes
+        env:
+          V: ${{ needs.prepare.outputs.version }}
+        run: |
+          REPO_URL="$GITHUB_SERVER_URL/$GITHUB_REPOSITORY" OWNER="${GITHUB_REPOSITORY_OWNER,,}"
+          {
+            scripts/release-notes.sh "$V"
+            printf '\n## Install\n\n'
+            printf 'Images, for linux/amd64 and linux/arm64: `ghcr.io/%s/portalgoo:%s` and `ghcr.io/%s/portalgoo-agent:%s`.\n\n' "$OWNER" "$V" "$OWNER" "$V"
+            printf 'Agent: download the archive for your machine below, check it, then run its installer. '
+            printf 'The [agent guide](%s/blob/v%s/docs/agent.md) has the details.\n\n' "$REPO_URL" "$V"
+            printf '```bash\nminisign -Vm SHA256SUMS -p minisign.pub\nsha256sum -c SHA256SUMS --ignore-missing\n```\n'
+          } > notes.md
+          cat notes.md >> "$GITHUB_STEP_SUMMARY"
+      - name: Publish
+        if: needs.prepare.outputs.publish == 'true'
+        env:
+          GH_TOKEN: ${{ github.token }}
+          V: ${{ needs.prepare.outputs.version }}
+          PRE: ${{ needs.prepare.outputs.prerelease }}
+        run: gh release create "$GITHUB_REF_NAME" dist/* --verify-tag --title "Portalgoo $V" --notes-file notes.md --prerelease="$PRE"

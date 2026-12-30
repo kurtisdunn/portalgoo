@@ -1,0 +1,26 @@
+{
+  "name": "@portalgoo/db",
+  "version": "0.0.0",
+  "license": "AGPL-3.0-only",
+  "private": true,
+  "type": "module",
+  "exports": {
+    ".": "./src/index.ts"
+  },
+  "scripts": {
+    "typecheck": "tsc -p .",
+    "test": "vitest run",
+    "test:all": "bash test/with-databases.sh"
+  },
+  "dependencies": {
+    "@portalgoo/core": "workspace:*",
+    "better-sqlite3": "^13.2.0",
+    "kysely": "^0.29.9",
+    "mysql2": "^3.26.0",
+    "pg": "^8.23.1"
+  },
+  "devDependencies": {
+    "@types/better-sqlite3": "^9.6.0",
+    "@types/pg": "^8.23.1"
+  }
+}

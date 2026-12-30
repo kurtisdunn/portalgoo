@@ -1,0 +1,47 @@
+{
+  "$schema": "https://json-schema.org/draft/2020-12/schema",
+  "type": "object",
+  "properties": {
+    "integrations": {
+      "default": [],
+      "type": "array",
+      "items": {
+        "type": "object",
+        "properties": {
+          "id": {
+            "type": "string",
+            "pattern": "^[a-z0-9][a-z0-9-]*$"
+          },
+          "type": {
+            "type": "string",
+            "minLength": 1
+          },
+          "host": {
+            "description": "The host this runs on (an id from hosts.yaml)",
+            "type": "string"
+          },
+          "name": {
+            "description": "Display name; defaults to the integration's name",
+            "type": "string",
+            "minLength": 1
+          },
+          "history": {
+            "description": "History to keep for this instance; default: all it offers",
+            "type": "array",
+            "items": {
+              "type": "string"
+            }
+          }
+        },
+        "required": [
+          "id",
+          "type"
+        ],
+        "additionalProperties": {}
+      }
+    }
+  },
+  "additionalProperties": false,
+  "$id": "portalgoo/integrations.json",
+  "title": "Portalgoo integrations.yaml"
+}

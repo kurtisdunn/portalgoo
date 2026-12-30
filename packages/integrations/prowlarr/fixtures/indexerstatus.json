@@ -1,0 +1,16 @@
+[
+  {
+    "id": 7,
+    "indexerId": 2,
+    "disabledTill": "2026-12-01T09:00:00Z",
+    "mostRecentFailure": "2026-12-01T08:45:00Z",
+    "initialFailure": "2026-12-01T08:00:00Z"
+  },
+  {
+    "id": 8,
+    "indexerId": 3,
+    "disabledTill": "2026-12-01T09:00:00Z",
+    "mostRecentFailure": "2026-12-01T08:45:00Z",
+    "initialFailure": "2026-12-01T08:00:00Z"
+  }
+]

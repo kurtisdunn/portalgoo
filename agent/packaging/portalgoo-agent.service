@@ -1,0 +1,34 @@
+# systemd unit for portalgoo-agent (SPEC.md "Install").
+#   install -m 0755 portalgoo-agent-linux-amd64 /usr/local/bin/portalgoo-agent
+#   install -m 0600 config.example.yaml /etc/portalgoo-agent.yaml   # then set server and token
+#   install -m 0644 portalgoo-agent.service /etc/systemd/system/ && systemctl enable --now portalgoo-agent
+# The config stays root-only: systemd hands it to the dynamic user as a credential.
+[Unit]
+Description=Portalgoo agent (pushes this host's metrics to Portalgoo)
+Documentation=https://portalgoo.example/docs/agent
+Wants=network-online.target
+After=network-online.target
+
+[Service]
+Type=simple
+DynamicUser=yes
+LoadCredential=config:/etc/portalgoo-agent.yaml
+ExecStart=/usr/local/bin/portalgoo-agent -config %d/config
+# Containers and VMs: read the Docker socket and libvirt; backup logs: read the journal (systemd-journal) for the
+# units in `units:`. Remove a group that doesn't exist on this host, or systemd refuses to start the unit.
+SupplementaryGroups=docker libvirt systemd-journal
+Restart=always
+RestartSec=10
+ProtectSystem=strict
+ProtectHome=read-only
+PrivateTmp=yes
+NoNewPrivileges=yes
+ProtectKernelTunables=yes
+ProtectKernelModules=yes
+ProtectControlGroups=yes
+RestrictAddressFamilies=AF_UNIX AF_INET AF_INET6 AF_NETLINK
+LockPersonality=yes
+MemoryMax=64M
+
+[Install]
+WantedBy=multi-user.target

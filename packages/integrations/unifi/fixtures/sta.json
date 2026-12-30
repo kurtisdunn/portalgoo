@@ -1,0 +1,12 @@
+{
+  "meta": { "rc": "ok" },
+  "data": [
+    { "is_wired": true, "network": "LAN" },
+    { "is_wired": true, "network": "LAN" },
+    { "is_wired": false, "network": "LAN", "essid": "Home" },
+    { "is_wired": false, "network": "IoT", "essid": "Things" },
+    { "is_wired": false, "network": "IoT", "essid": "Things" },
+    { "is_wired": false, "network": "IoT", "essid": "Things" },
+    { "is_wired": false, "essid": "Guest" }
+  ]
+}

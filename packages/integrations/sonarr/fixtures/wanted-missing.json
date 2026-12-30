@@ -1,0 +1,24 @@
+{
+  "page": 1,
+  "pageSize": 1,
+  "sortKey": "episodes.airDateUtc",
+  "sortDirection": "descending",
+  "totalRecords": 12,
+  "records": [
+    {
+      "seriesId": 41,
+      "tvdbId": 10293847,
+      "episodeFileId": 0,
+      "seasonNumber": 2,
+      "episodeNumber": 5,
+      "title": "The Pilot Episode",
+      "airDate": "2026-11-27",
+      "airDateUtc": "2026-11-28T02:00:00Z",
+      "runtime": 45,
+      "hasFile": false,
+      "monitored": true,
+      "unverifiedSceneNumbering": false,
+      "id": 9184
+    }
+  ]
+}

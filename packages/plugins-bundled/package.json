@@ -1,0 +1,18 @@
+{
+  "name": "@portalgoo/plugins-bundled",
+  "version": "0.0.0",
+  "license": "AGPL-3.0-only",
+  "private": true,
+  "type": "module",
+  "exports": {
+    ".": "./src/index.ts"
+  },
+  "scripts": {
+    "typecheck": "tsc -p .",
+    "test": "vitest run"
+  },
+  "dependencies": {
+    "@portalgoo/core": "workspace:*",
+    "@portalgoo/integrations": "workspace:*"
+  }
+}

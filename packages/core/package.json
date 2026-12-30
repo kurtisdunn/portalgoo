@@ -1,0 +1,38 @@
+{
+  "name": "@portalgoo/core",
+  "version": "0.0.0",
+  "license": "AGPL-3.0-only",
+  "private": true,
+  "type": "module",
+  "exports": {
+    ".": "./src/index.ts",
+    "./config": "./src/config/index.ts",
+    "./secrets": "./src/secrets/index.ts",
+    "./theme": "./src/theme/index.ts",
+    "./log": "./src/log.ts",
+    "./integration": "./src/integration.ts",
+    "./status": "./src/status.ts",
+    "./format": "./src/format.ts",
+    "./plugin": "./src/plugin.ts",
+    "./widget-api": "./src/widget-api.ts",
+    "./agent-protocol": "./src/agent-protocol.ts",
+    "./testing": "./src/testing/index.ts",
+    "./fonts": "./src/fonts/index.ts",
+    "./fonts/google": "./src/fonts/google.ts",
+    "./panel": "./src/panel.ts",
+    "./hardware": "./src/hardware.ts",
+    "./discovery": "./src/discovery.ts",
+    "./alerts": "./src/alerts.ts",
+    "./uptime": "./src/uptime.ts"
+  },
+  "scripts": {
+    "typecheck": "tsc -p .",
+    "test": "vitest run"
+  },
+  "dependencies": {
+    "chokidar": "^4.0.3",
+    "yaml": "^2.9.1",
+    "zod": "^4.6.7",
+    "pino": "^10.4.0"
+  }
+}

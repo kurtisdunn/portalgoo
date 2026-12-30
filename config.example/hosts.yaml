@@ -1,0 +1,20 @@
+# yaml-language-server: $schema=../docs/schema/hosts.json
+hosts:
+  - id: server
+    name: Server
+    role: Docker host
+    icon: server
+    agent: true
+    links:
+      - { label: Console, url: "https://server.example.home:9090" }
+  - id: nas
+    name: NAS
+    role: Storage and backups
+    icon: hard-drive
+    agent: true
+    schedule:
+      asleep: ["01:00-07:00"]     # powered off on purpose overnight
+  - id: router
+    name: Router
+    agent: false
+    ping: 192.168.1.1

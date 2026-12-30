@@ -1,0 +1,11 @@
+{
+  "queries": {
+    "total": 48213, "blocked": 9120, "percent_blocked": 18.915645, "unique_domains": 3104, "forwarded": 21788, "cached": 17305, "frequency": 0.56,
+    "types": { "A": 26013, "AAAA": 12040, "HTTPS": 9811 },
+    "status": { "GRAVITY": 9120, "FORWARDED": 21788, "CACHE": 17305 },
+    "replies": { "IP": 30113, "NXDOMAIN": 1022 }
+  },
+  "clients": { "active": 23, "total": 31 },
+  "gravity": { "domains_being_blocked": 412876, "last_update": 1764547200 },
+  "took": 0.0031
+}

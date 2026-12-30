@@ -1,0 +1,31 @@
+<?xml version="1.0" encoding="UTF-8"?>
+<!DOCTYPE plist PUBLIC "-//Apple//DTD PLIST 1.0//EN" "http://www.apple.com/DTDs/PropertyList-1.0.dtd">
+<!--
+  launchd daemon for portalgoo-agent (SPEC.md "Install"). System-wide, for disk and battery access:
+    sudo install -m 0755 portalgoo-agent-darwin-arm64 /usr/local/bin/portalgoo-agent   (or -darwin-amd64, -darwin-amd64-legacy for 10.13 to 12)
+    sudo mkdir -p "/Library/Application Support/portalgoo-agent"
+    sudo install -m 0600 config.example.yaml "/Library/Application Support/portalgoo-agent/config.yaml"   # set server and token
+    sudo install -m 0644 dev.portalgoo.agent.plist /Library/LaunchDaemons/
+    sudo launchctl bootstrap system /Library/LaunchDaemons/dev.portalgoo.agent.plist
+  Logs (start, stop, connection changes only) go to the unified log: log show --predicate 'process == "portalgoo-agent"'
+-->
+<plist version="1.0">
+<dict>
+  <key>Label</key>
+  <string>dev.portalgoo.agent</string>
+  <key>ProgramArguments</key>
+  <array>
+    <string>/usr/local/bin/portalgoo-agent</string>
+    <string>-config</string>
+    <string>/Library/Application Support/portalgoo-agent/config.yaml</string>
+  </array>
+  <key>RunAtLoad</key>
+  <true/>
+  <key>KeepAlive</key>
+  <true/>
+  <key>ThrottleInterval</key>
+  <integer>10</integer>
+  <key>ProcessType</key>
+  <string>Background</string>
+</dict>
+</plist>

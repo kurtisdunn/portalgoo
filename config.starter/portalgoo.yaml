@@ -1,0 +1,4 @@
+# Portalgoo's settings. The setup wizard (/welcome) and Settings write this file, keeping your comments.
+# Every key is described in docs/configuration.md; config.example/ in the repository is a fuller example.
+# Editor completion: each file's JSON Schema is served by Portalgoo at /schema/<file>.json.
+title: Portalgoo

@@ -1,0 +1,6 @@
+[
+  { "id": 1, "name": "tank", "guid": "123", "path": "/mnt/tank", "status": "ONLINE", "healthy": true, "warning": false, "size": 15994458210304, "allocated": 9596674926182, "free": 6397783284122,
+    "scan": { "function": "SCRUB", "state": "FINISHED", "start_time": { "$date": 1764460800000 }, "end_time": { "$date": 1764482400000 }, "errors": 0 } },
+  { "id": 2, "name": "fast", "guid": "456", "path": "/mnt/fast", "status": "DEGRADED", "healthy": false, "warning": true, "size": 1000204886016, "allocated": 250051221504, "free": 750153664512,
+    "scan": { "function": "SCRUB", "state": "FINISHED", "start_time": { "$date": 1763856000000 }, "end_time": { "$date": 1763859600000 }, "errors": 0 } }
+]

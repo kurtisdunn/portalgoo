@@ -1,0 +1,37 @@
+{
+  "name": "@portalgoo/integrations",
+  "version": "0.0.0",
+  "license": "AGPL-3.0-only",
+  "private": true,
+  "type": "module",
+  "exports": {
+    ".": "./src/index.ts",
+    "./tiles": "./src/tiles.ts",
+    "./checks": "./src/checks.ts",
+    "./health": "./health/index.ts",
+    "./icons": "./src/icons.ts",
+    "./scaffold": "./src/scaffold.ts",
+    "./lib": "./src/lib.ts",
+    "./testing": "./src/testing.ts",
+    "./plugins": "./src/plugins.ts",
+    "./notify": "./src/notify.ts"
+  },
+  "scripts": {
+    "typecheck": "tsc -p .",
+    "test": "vitest run",
+    "test:db": "bash test/with-databases.sh",
+    "icons": "node scripts/build-icons.mjs"
+  },
+  "dependencies": {
+    "@portalgoo/core": "workspace:*",
+    "mysql2": "^3.26.0",
+    "nodemailer": "^11.4.1",
+    "pg": "^8.23.1",
+    "pino": "^10.4.0",
+    "undici": "^6.21.0",
+    "zod": "^4.6.7"
+  },
+  "devDependencies": {
+    "@types/pg": "^8.23.1"
+  }
+}

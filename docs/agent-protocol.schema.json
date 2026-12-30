@@ -1,0 +1,453 @@
+{
+  "$schema": "https://json-schema.org/draft/2020-12/schema",
+  "type": "object",
+  "properties": {
+    "agent": {
+      "type": "object",
+      "properties": {
+        "version": {
+          "type": "string",
+          "minLength": 1,
+          "maxLength": 32,
+          "description": "Agent version, semver"
+        },
+        "os": {
+          "type": "string",
+          "minLength": 1,
+          "maxLength": 32,
+          "description": "GOOS: linux, darwin"
+        },
+        "arch": {
+          "type": "string",
+          "minLength": 1,
+          "maxLength": 32,
+          "description": "GOARCH: amd64, arm64, arm"
+        },
+        "hostname": {
+          "type": "string",
+          "minLength": 1,
+          "maxLength": 255
+        },
+        "protocol": {
+          "description": "Protocol version; 1 if missing",
+          "type": "number",
+          "const": 1
+        },
+        "actions": {
+          "description": "Actions this agent carries out when asked",
+          "maxItems": 8,
+          "type": "array",
+          "items": {
+            "type": "string",
+            "enum": [
+              "restart"
+            ]
+          }
+        }
+      },
+      "required": [
+        "version",
+        "os",
+        "arch"
+      ],
+      "additionalProperties": {},
+      "description": "Who is sending"
+    },
+    "inventory": {
+      "type": "object",
+      "properties": {
+        "os": {
+          "description": "\"Rocky Linux\", \"macOS\"",
+          "type": "string",
+          "minLength": 1,
+          "maxLength": 64
+        },
+        "osVersion": {
+          "type": "string",
+          "minLength": 1,
+          "maxLength": 64
+        },
+        "kernel": {
+          "type": "string",
+          "minLength": 1,
+          "maxLength": 128
+        },
+        "cpuModel": {
+          "type": "string",
+          "minLength": 1,
+          "maxLength": 128
+        },
+        "cores": {
+          "type": "integer",
+          "exclusiveMinimum": 0,
+          "maximum": 9007199254740991
+        },
+        "memTotal": {
+          "description": "bytes",
+          "type": "number",
+          "minimum": 0
+        },
+        "bootTime": {
+          "type": "integer",
+          "minimum": 1000000000,
+          "maximum": 4000000000,
+          "description": "Epoch seconds, UTC"
+        },
+        "disks": {
+          "maxItems": 64,
+          "type": "array",
+          "items": {
+            "type": "object",
+            "properties": {
+              "mount": {
+                "type": "string",
+                "minLength": 1,
+                "maxLength": 255
+              },
+              "device": {
+                "type": "string",
+                "minLength": 1,
+                "maxLength": 255
+              },
+              "fs": {
+                "type": "string",
+                "minLength": 1,
+                "maxLength": 32
+              },
+              "total": {
+                "description": "bytes",
+                "type": "number",
+                "minimum": 0
+              }
+            },
+            "required": [
+              "mount"
+            ],
+            "additionalProperties": {}
+          }
+        },
+        "interfaces": {
+          "maxItems": 64,
+          "type": "array",
+          "items": {
+            "type": "object",
+            "properties": {
+              "name": {
+                "type": "string",
+                "minLength": 1,
+                "maxLength": 64
+              },
+              "mac": {
+                "type": "string",
+                "minLength": 1,
+                "maxLength": 32
+              },
+              "addresses": {
+                "maxItems": 32,
+                "type": "array",
+                "items": {
+                  "type": "string",
+                  "minLength": 1,
+                  "maxLength": 64
+                }
+              },
+              "speedMbps": {
+                "type": "number",
+                "minimum": 0
+              }
+            },
+            "required": [
+              "name"
+            ],
+            "additionalProperties": {}
+          }
+        },
+        "containers": {
+          "description": "Containers that describe their own tiles (Docker discovery)",
+          "maxItems": 200,
+          "type": "array",
+          "items": {
+            "type": "object",
+            "properties": {
+              "name": {
+                "type": "string",
+                "minLength": 1,
+                "maxLength": 100
+              },
+              "labels": {
+                "type": "object",
+                "propertyNames": {
+                  "type": "string",
+                  "maxLength": 64,
+                  "pattern": "^(portalgoo|hangar)\\."
+                },
+                "additionalProperties": {
+                  "type": "string",
+                  "maxLength": 256
+                },
+                "maxProperties": 32
+              }
+            },
+            "required": [
+              "name",
+              "labels"
+            ],
+            "additionalProperties": {},
+            "description": "A container with portalgoo.* labels; only those labels are sent"
+          }
+        }
+      },
+      "additionalProperties": {},
+      "description": "Sent at start and whenever it changes"
+    },
+    "batches": {
+      "default": [],
+      "maxItems": 60,
+      "type": "array",
+      "items": {
+        "type": "object",
+        "properties": {
+          "ts": {
+            "type": "integer",
+            "minimum": 1000000000,
+            "maximum": 4000000000,
+            "description": "Start of the minute, epoch seconds, UTC",
+            "multipleOf": 60
+          },
+          "metrics": {
+            "type": "object",
+            "propertyNames": {
+              "type": "string",
+              "maxLength": 200,
+              "pattern": "^[a-z][A-Za-z0-9_./:@-]*$"
+            },
+            "additionalProperties": {
+              "type": "number"
+            },
+            "maxProperties": 2000,
+            "description": "Numeric values. The first 400 keys are kept; the rest are dropped with a warning"
+          },
+          "states": {
+            "description": "String states (container.plex.state: running). Snapshot only; real changes become events",
+            "type": "object",
+            "propertyNames": {
+              "type": "string",
+              "maxLength": 200,
+              "pattern": "^[a-z][A-Za-z0-9_./:@-]*$"
+            },
+            "additionalProperties": {
+              "type": "string",
+              "maxLength": 200
+            },
+            "maxProperties": 1000
+          }
+        },
+        "required": [
+          "ts",
+          "metrics"
+        ],
+        "additionalProperties": {},
+        "description": "One minute of samples"
+      }
+    },
+    "events": {
+      "maxItems": 20,
+      "type": "array",
+      "items": {
+        "type": "object",
+        "properties": {
+          "kind": {
+            "type": "string",
+            "enum": [
+              "sleeping",
+              "starting",
+              "stopping",
+              "action",
+              "run"
+            ],
+            "description": "sleeping: macOS is about to sleep; starting/stopping: the agent itself; action: how an action went; run: a configured unit finished a run"
+          },
+          "ts": {
+            "type": "integer",
+            "minimum": 1000000000,
+            "maximum": 4000000000,
+            "description": "Epoch seconds, UTC"
+          },
+          "action": {
+            "description": "With kind action",
+            "type": "object",
+            "properties": {
+              "id": {
+                "type": "string",
+                "minLength": 1,
+                "maxLength": 64
+              },
+              "kind": {
+                "type": "string",
+                "enum": [
+                  "restart"
+                ]
+              },
+              "target": {
+                "type": "string",
+                "minLength": 1,
+                "maxLength": 128
+              },
+              "ok": {
+                "type": "boolean"
+              },
+              "message": {
+                "type": "string",
+                "maxLength": 300
+              }
+            },
+            "required": [
+              "id",
+              "kind",
+              "target",
+              "ok"
+            ],
+            "additionalProperties": {}
+          },
+          "run": {
+            "description": "With kind run",
+            "type": "object",
+            "properties": {
+              "unit": {
+                "type": "string",
+                "minLength": 1,
+                "maxLength": 128,
+                "description": "systemd unit, without .service"
+              },
+              "result": {
+                "type": "string",
+                "maxLength": 64,
+                "description": "systemd's Result: success, exit-code, timeout, signal, ..."
+              },
+              "start": {
+                "anyOf": [
+                  {
+                    "type": "integer",
+                    "minimum": 1000000000,
+                    "maximum": 4000000000,
+                    "description": "Epoch seconds, UTC"
+                  },
+                  {
+                    "type": "number",
+                    "const": 0
+                  }
+                ]
+              },
+              "end": {
+                "type": "integer",
+                "minimum": 1000000000,
+                "maximum": 4000000000,
+                "description": "Epoch seconds, UTC"
+              },
+              "exitCode": {
+                "type": "integer",
+                "minimum": -9007199254740991,
+                "maximum": 9007199254740991
+              },
+              "restic": {
+                "maxItems": 10,
+                "type": "array",
+                "items": {
+                  "type": "object",
+                  "properties": {
+                    "snapshot": {
+                      "type": "string",
+                      "maxLength": 64
+                    },
+                    "filesNew": {
+                      "type": "integer",
+                      "minimum": 0,
+                      "maximum": 9007199254740991
+                    },
+                    "filesChanged": {
+                      "type": "integer",
+                      "minimum": 0,
+                      "maximum": 9007199254740991
+                    },
+                    "filesUnmodified": {
+                      "type": "integer",
+                      "minimum": 0,
+                      "maximum": 9007199254740991
+                    },
+                    "filesProcessed": {
+                      "type": "integer",
+                      "minimum": 0,
+                      "maximum": 9007199254740991
+                    },
+                    "bytesProcessed": {
+                      "type": "integer",
+                      "minimum": 0,
+                      "maximum": 9007199254740991
+                    },
+                    "dataAdded": {
+                      "type": "integer",
+                      "minimum": 0,
+                      "maximum": 9007199254740991,
+                      "description": "Bytes of new data, before compression"
+                    },
+                    "dataAddedPacked": {
+                      "description": "Bytes stored in the repository (restic 0.17+)",
+                      "type": "integer",
+                      "minimum": 0,
+                      "maximum": 9007199254740991
+                    },
+                    "durationSeconds": {
+                      "type": "number",
+                      "minimum": 0,
+                      "maximum": 10000000
+                    }
+                  },
+                  "required": [
+                    "filesNew",
+                    "filesChanged",
+                    "filesUnmodified",
+                    "filesProcessed",
+                    "bytesProcessed",
+                    "dataAdded",
+                    "durationSeconds"
+                  ],
+                  "additionalProperties": {},
+                  "description": "restic's backup summary (its JSON summary message)"
+                }
+              },
+              "log": {
+                "description": "The run's last log lines, oldest first, with secret-looking values redacted",
+                "maxItems": 40,
+                "type": "array",
+                "items": {
+                  "type": "string",
+                  "maxLength": 240
+                }
+              }
+            },
+            "required": [
+              "unit",
+              "result",
+              "start",
+              "end"
+            ],
+            "additionalProperties": {}
+          }
+        },
+        "required": [
+          "kind",
+          "ts"
+        ],
+        "additionalProperties": {}
+      }
+    }
+  },
+  "required": [
+    "agent"
+  ],
+  "additionalProperties": {},
+  "description": "Body of POST /api/agent/v1/ingest",
+  "$id": "portalgoo/agent-protocol.schema.json",
+  "title": "Portalgoo agent protocol v1: body of POST /api/agent/v1/ingest",
+  "$comment": "Generated from packages/core/src/agent-protocol.ts by `pnpm portalgoo agent-schema`. Do not edit."
+}

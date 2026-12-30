@@ -1,0 +1,453 @@
+{
+  "$schema": "https://json-schema.org/draft/2020-12/schema",
+  "type": "object",
+  "properties": {
+    "channels": {
+      "default": [],
+      "type": "array",
+      "items": {
+        "oneOf": [
+          {
+            "type": "object",
+            "properties": {
+              "id": {
+                "type": "string",
+                "pattern": "^[a-z0-9][a-z0-9-]*$"
+              },
+              "name": {
+                "type": "string"
+              },
+              "type": {
+                "type": "string",
+                "const": "ntfy"
+              },
+              "url": {
+                "default": "https://ntfy.sh",
+                "description": "The ntfy server",
+                "type": "string",
+                "format": "uri"
+              },
+              "topic": {
+                "type": "string",
+                "minLength": 1
+              },
+              "token": {
+                "description": "Access token, for a protected topic",
+                "type": "object",
+                "properties": {
+                  "secret": {
+                    "type": "string",
+                    "pattern": "^[a-z0-9_]+$"
+                  }
+                },
+                "required": [
+                  "secret"
+                ],
+                "additionalProperties": false
+              }
+            },
+            "required": [
+              "id",
+              "type",
+              "topic"
+            ],
+            "additionalProperties": false
+          },
+          {
+            "type": "object",
+            "properties": {
+              "id": {
+                "type": "string",
+                "pattern": "^[a-z0-9][a-z0-9-]*$"
+              },
+              "name": {
+                "type": "string"
+              },
+              "type": {
+                "type": "string",
+                "const": "email"
+              },
+              "host": {
+                "type": "string",
+                "minLength": 1,
+                "description": "SMTP server"
+              },
+              "port": {
+                "default": 587,
+                "type": "integer",
+                "minimum": 1,
+                "maximum": 65535
+              },
+              "secure": {
+                "default": false,
+                "description": "TLS from the start (port 465); otherwise STARTTLS when offered",
+                "type": "boolean"
+              },
+              "username": {
+                "type": "string"
+              },
+              "password": {
+                "type": "object",
+                "properties": {
+                  "secret": {
+                    "type": "string",
+                    "pattern": "^[a-z0-9_]+$"
+                  }
+                },
+                "required": [
+                  "secret"
+                ],
+                "additionalProperties": false,
+                "description": "A secret, by name. Set it in Settings > Keys and passwords or as PORTALGOO_SECRET_<NAME>"
+              },
+              "from": {
+                "type": "string",
+                "minLength": 3
+              },
+              "to": {
+                "minItems": 1,
+                "type": "array",
+                "items": {
+                  "type": "string",
+                  "minLength": 3
+                }
+              }
+            },
+            "required": [
+              "id",
+              "type",
+              "host",
+              "from",
+              "to"
+            ],
+            "additionalProperties": false
+          },
+          {
+            "type": "object",
+            "properties": {
+              "id": {
+                "type": "string",
+                "pattern": "^[a-z0-9][a-z0-9-]*$"
+              },
+              "name": {
+                "type": "string"
+              },
+              "type": {
+                "type": "string",
+                "const": "webhook"
+              },
+              "url": {
+                "type": "string",
+                "format": "uri"
+              },
+              "token": {
+                "description": "Sent as Authorization: Bearer <token>",
+                "type": "object",
+                "properties": {
+                  "secret": {
+                    "type": "string",
+                    "pattern": "^[a-z0-9_]+$"
+                  }
+                },
+                "required": [
+                  "secret"
+                ],
+                "additionalProperties": false
+              }
+            },
+            "required": [
+              "id",
+              "type",
+              "url"
+            ],
+            "additionalProperties": false
+          },
+          {
+            "type": "object",
+            "properties": {
+              "id": {
+                "type": "string",
+                "pattern": "^[a-z0-9][a-z0-9-]*$"
+              },
+              "name": {
+                "type": "string"
+              },
+              "type": {
+                "type": "string",
+                "const": "discord"
+              },
+              "url": {
+                "type": "object",
+                "properties": {
+                  "secret": {
+                    "type": "string",
+                    "pattern": "^[a-z0-9_]+$"
+                  }
+                },
+                "required": [
+                  "secret"
+                ],
+                "additionalProperties": false,
+                "description": "The channel's webhook URL, kept as a secret (it's all anyone needs to post)"
+              }
+            },
+            "required": [
+              "id",
+              "type",
+              "url"
+            ],
+            "additionalProperties": false
+          }
+        ]
+      }
+    },
+    "rules": {
+      "default": [],
+      "type": "array",
+      "items": {
+        "anyOf": [
+          {
+            "type": "object",
+            "properties": {
+              "id": {
+                "type": "string",
+                "pattern": "^[a-z0-9][a-z0-9-]*$"
+              },
+              "name": {
+                "type": "string",
+                "minLength": 1
+              },
+              "for": {
+                "description": "How long it must last before an alert. Default: 5m for metrics and hosts, 0s otherwise",
+                "type": "string",
+                "pattern": "^(\\d+)(s|m|h|d|w)$"
+              },
+              "notify": {
+                "description": "Channel ids. Default: every channel",
+                "type": "array",
+                "items": {
+                  "type": "string"
+                }
+              },
+              "urgent": {
+                "default": false,
+                "description": "Sent during quiet hours too",
+                "type": "boolean"
+              },
+              "repeat": {
+                "description": "Remind this often while it lasts. Default: alerts.yaml repeat, or never",
+                "type": "string",
+                "pattern": "^(\\d+)(s|m|h|d|w)$"
+              },
+              "metric": {
+                "type": "string",
+                "minLength": 1,
+                "description": "cpu, ram, disk, temp, gpu, load, battery, swap, or a metric key (custom.ups.charge; * matches a part)"
+              },
+              "above": {
+                "type": "number"
+              },
+              "below": {
+                "type": "number"
+              },
+              "hosts": {
+                "description": "Default: every host",
+                "type": "array",
+                "items": {
+                  "type": "string"
+                }
+              }
+            },
+            "required": [
+              "id",
+              "name",
+              "metric"
+            ],
+            "additionalProperties": false
+          },
+          {
+            "type": "object",
+            "properties": {
+              "id": {
+                "type": "string",
+                "pattern": "^[a-z0-9][a-z0-9-]*$"
+              },
+              "name": {
+                "type": "string",
+                "minLength": 1
+              },
+              "for": {
+                "description": "How long it must last before an alert. Default: 5m for metrics and hosts, 0s otherwise",
+                "type": "string",
+                "pattern": "^(\\d+)(s|m|h|d|w)$"
+              },
+              "notify": {
+                "description": "Channel ids. Default: every channel",
+                "type": "array",
+                "items": {
+                  "type": "string"
+                }
+              },
+              "urgent": {
+                "default": false,
+                "description": "Sent during quiet hours too",
+                "type": "boolean"
+              },
+              "repeat": {
+                "description": "Remind this often while it lasts. Default: alerts.yaml repeat, or never",
+                "type": "string",
+                "pattern": "^(\\d+)(s|m|h|d|w)$"
+              },
+              "host": {
+                "type": "string",
+                "enum": [
+                  "silent",
+                  "needs-a-look",
+                  "not-up"
+                ],
+                "description": "silent: not responding; not-up: either"
+              },
+              "hosts": {
+                "description": "Default: every host",
+                "type": "array",
+                "items": {
+                  "type": "string"
+                }
+              }
+            },
+            "required": [
+              "id",
+              "name",
+              "host"
+            ],
+            "additionalProperties": false
+          },
+          {
+            "type": "object",
+            "properties": {
+              "id": {
+                "type": "string",
+                "pattern": "^[a-z0-9][a-z0-9-]*$"
+              },
+              "name": {
+                "type": "string",
+                "minLength": 1
+              },
+              "for": {
+                "description": "How long it must last before an alert. Default: 5m for metrics and hosts, 0s otherwise",
+                "type": "string",
+                "pattern": "^(\\d+)(s|m|h|d|w)$"
+              },
+              "notify": {
+                "description": "Channel ids. Default: every channel",
+                "type": "array",
+                "items": {
+                  "type": "string"
+                }
+              },
+              "urgent": {
+                "default": false,
+                "description": "Sent during quiet hours too",
+                "type": "boolean"
+              },
+              "repeat": {
+                "description": "Remind this often while it lasts. Default: alerts.yaml repeat, or never",
+                "type": "string",
+                "pattern": "^(\\d+)(s|m|h|d|w)$"
+              },
+              "health": {
+                "type": "string",
+                "minLength": 1,
+                "description": "A health card by kind (backups, power, mounts, services) or title"
+              },
+              "level": {
+                "default": "down",
+                "description": "degraded: yellow counts too",
+                "type": "string",
+                "enum": [
+                  "down",
+                  "degraded"
+                ]
+              }
+            },
+            "required": [
+              "id",
+              "name",
+              "health"
+            ],
+            "additionalProperties": false
+          },
+          {
+            "type": "object",
+            "properties": {
+              "id": {
+                "type": "string",
+                "pattern": "^[a-z0-9][a-z0-9-]*$"
+              },
+              "name": {
+                "type": "string",
+                "minLength": 1
+              },
+              "for": {
+                "description": "How long it must last before an alert. Default: 5m for metrics and hosts, 0s otherwise",
+                "type": "string",
+                "pattern": "^(\\d+)(s|m|h|d|w)$"
+              },
+              "notify": {
+                "description": "Channel ids. Default: every channel",
+                "type": "array",
+                "items": {
+                  "type": "string"
+                }
+              },
+              "urgent": {
+                "default": false,
+                "description": "Sent during quiet hours too",
+                "type": "boolean"
+              },
+              "repeat": {
+                "description": "Remind this often while it lasts. Default: alerts.yaml repeat, or never",
+                "type": "string",
+                "pattern": "^(\\d+)(s|m|h|d|w)$"
+              },
+              "service": {
+                "type": "string",
+                "enum": [
+                  "down",
+                  "degraded"
+                ],
+                "description": "degraded: \"needs a look\" counts too"
+              },
+              "instances": {
+                "description": "Integration ids. Default: every instance",
+                "type": "array",
+                "items": {
+                  "type": "string"
+                }
+              }
+            },
+            "required": [
+              "id",
+              "name",
+              "service"
+            ],
+            "additionalProperties": false
+          }
+        ]
+      }
+    },
+    "quietHours": {
+      "description": "Non-urgent alerts wait until this ends, server time zone: 23:00-07:00",
+      "type": "string",
+      "pattern": "^([01]\\d|2[0-3]):[0-5]\\d-([01]\\d|2[0-4]):[0-5]\\d$"
+    },
+    "repeat": {
+      "description": "Default reminder interval for every rule",
+      "type": "string",
+      "pattern": "^(\\d+)(s|m|h|d|w)$"
+    }
+  },
+  "additionalProperties": false,
+  "$id": "portalgoo/alerts.json",
+  "title": "Portalgoo alerts.yaml"
+}
