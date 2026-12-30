@@ -22,7 +22,7 @@
     "@portalgoo/integrations": "workspace:*",
     "@portalgoo/plugins-bundled": "workspace:*",
     "@portalgoo/ui": "workspace:*",
-    "@hookform/resolvers": "5",
+    "@hookform/resolvers": "7",
     "@tanstack/react-query": "5",
     "better-auth": "1.7.29",
     "better-sqlite3": "^13.2.0",
