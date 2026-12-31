@@ -11,6 +11,10 @@ Write changes under **Unreleased** as they're made. `scripts/version.sh <version
 - Updated the libraries Portalgoo is built on, including Next.js 16.5 and Better Auth 1.7.32.
 - Building from source needs Node 22.19 or newer. The Docker image already has it.
 
+### Fixed
+
+- On charts where two lines end close together, like disk reads and writes, their names no longer overlap or go missing.
+
 ## [0.5.2] - 2026-12-31
 
 ### Fixed
