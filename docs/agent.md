@@ -84,7 +84,7 @@ sha256sum -c SHA256SUMS --ignore-missing     # macOS: shasum -a 256 -c SHA256SUM
 To build them yourself, `agent/package.sh` packs the builds into release archives: `portalgoo-agent-<version>-linux-<arch>.tar.gz` and `portalgoo-agent-<version>-macos.tar.gz` (all three macOS builds; the script picks the right one, including the legacy build on macOS 10.13 to 12). Each unpacks to `portalgoo-agent/`, with an `install.sh` that copies the binary, writes a root-only config and starts the service:
 
 ```bash
-tar xzf portalgoo-agent-0.5.2-linux-amd64.tar.gz
+tar xzf portalgoo-agent-0.6.0-linux-amd64.tar.gz
 sudo ./portalgoo-agent/install.sh --server https://portalgoo.example.home --token hgr_ag_... [--ca root-ca.crt]
 sudo ./portalgoo-agent/install.sh --uninstall
 ```
@@ -94,7 +94,7 @@ Edit the config afterwards for `disks`, `units`, `containers` and collectors, th
 On Windows, unzip `portalgoo-agent-<version>-windows-<amd64|arm64>.zip` and run its `install.ps1` from an elevated PowerShell. It installs the agent as the `portalgoo-agent` service (LocalSystem, automatic start, restarted after a crash), with the binary in `C:\Program Files\portalgoo-agent` and the config, readable only by Administrators and SYSTEM, at `C:\ProgramData\portalgoo-agent\config.yaml`. The log is `portalgoo-agent.log` beside the config.
 
 ```powershell
-Expand-Archive portalgoo-agent-0.5.2-windows-amd64.zip .
+Expand-Archive portalgoo-agent-0.6.0-windows-amd64.zip .
 .\portalgoo-agent\install.ps1 -Server https://portalgoo.example.home -Token hgr_ag_... [-Ca root-ca.crt]
 .\portalgoo-agent\install.ps1 -Uninstall
 ```

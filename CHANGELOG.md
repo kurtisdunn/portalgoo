@@ -6,10 +6,14 @@ Write changes under **Unreleased** as they're made. `scripts/version.sh <version
 
 ## [Unreleased]
 
+## [0.6.0] - 2026-12-31
+
 ### Changed
 
 - Updated the libraries Portalgoo is built on, including Next.js 16.5 and Better Auth 1.7.32.
 - Runs on Node 26, supported until April 2029, in place of Node 22. The Docker image has it; building from source needs Node 26 and pnpm 12.
+
+The config and the agents need no changes. If your `compose.yaml` says `portalgoo:0.5`, change it to `portalgoo:0.6`; 0.5 agents keep working until you update them.
 
 ### Fixed
 

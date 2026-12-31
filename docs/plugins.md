@@ -49,7 +49,7 @@ The folder's name has to be the plugin's id. Nothing else needs changing: the we
 A plugin only your house needs can live in a repo of its own and join the build when you make your image:
 
 ```bash
-git clone --branch v0.5.0 https://github.com/kurtisdunn/portalgoo && cd portalgoo
+git clone --branch v0.6.0 https://github.com/kurtisdunn/portalgoo && cd portalgoo
 cp -R ~/my-pack plugins/my-pack
 pnpm install                          # adds its dependencies to this checkout's lockfile
 pnpm exec tsx scripts/plugins.mts

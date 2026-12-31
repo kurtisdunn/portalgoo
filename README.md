@@ -52,7 +52,7 @@ Something else may suit you better if you need:
 - **Custom queries, log search or readings every few seconds.** That's a job for Prometheus, Grafana and Loki. Portalgoo stores one reading a minute.
 - **Remote control.** Portalgoo is read-only apart from two things admins can do: restart a container, if you allow it on that machine, and wake a sleeping machine.
 
-0.5 is the first public release. Until 1.0, a minor version can change the config, and the [changelog](CHANGELOG.md) says what to do when it does.
+Portalgoo is young: 0.5 was the first public release. Until 1.0, a minor version can change the config, and the [changelog](CHANGELOG.md) says what to do when it does.
 
 ## Quick start
 
@@ -76,7 +76,7 @@ The key encrypts the passwords and API keys you give Portalgoo. Back up `.env`: 
 ```yaml
 services:
   portalgoo:
-    image: ghcr.io/kurtisdunn/portalgoo:0.5
+    image: ghcr.io/kurtisdunn/portalgoo:0.6
     restart: unless-stopped
     ports: ["3010:3000"]
     environment:
@@ -107,7 +107,7 @@ Before you open Portalgoo to anything beyond your own network, put it behind HTT
 In **Settings > Machines**, choose **Add a machine**. Portalgoo gives you a token, the file to download and the command to run, filled in for that machine. On Linux it looks like this:
 
 ```bash
-tar xzf portalgoo-agent-0.5.2-linux-amd64.tar.gz
+tar xzf portalgoo-agent-0.6.0-linux-amd64.tar.gz
 sudo ./portalgoo-agent/install.sh --server http://192.168.1.10:3010 --token hgr_ag_...
 ```
 
@@ -150,7 +150,7 @@ The agent is one program of about 8 MB. It sends its readings to Portalgoo once 
 docker compose pull && docker compose up -d
 ```
 
-The database updates itself on start. The `0.5` tag gets fixes only; change it in `compose.yaml` when you're ready for the next minor version.
+The database updates itself on start. The `0.6` tag gets fixes only; change it in `compose.yaml` when you're ready for the next minor version.
 
 ## Documentation
 
