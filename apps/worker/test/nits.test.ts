@@ -81,7 +81,7 @@ describe('history polling nits', () => {
       ...slow,
       type: 'never',
       async fetchStats() {
-        return new Promise(() => {})
+        return new Promise<never>(() => {})
       },
     })
     const poller = createHistoryPoller({

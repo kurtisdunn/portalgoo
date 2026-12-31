@@ -5,6 +5,13 @@ updates:
     schedule: { interval: weekly }
     groups:
       minor-and-patch: { update-types: [minor, patch] }
+    ignore:
+      # The types follow the Node the image runs, so they move with it.
+      - dependency-name: '@types/node'
+        update-types: [version-update:semver-major]
+      # typescript-eslint, which eslint-config-next needs, refuses to run with TypeScript 7. Remove once it supports it.
+      - dependency-name: typescript
+        update-types: [version-update:semver-major]
   # gopsutil v3 and golang.org/x/sys v0.20 are the last that build with Go 1.20 (the legacy macOS agent), so only
   # security updates are proposed for the agent.
   - package-ecosystem: gomod

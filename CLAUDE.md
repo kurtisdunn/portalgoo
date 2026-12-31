@@ -20,7 +20,7 @@ Portalgoo: a self-hosted homelab dashboard (Next.js 16, shadcn/ui, Kysely, Go ag
 
 ## Commands
 
-Package manager: pnpm 9. Node 22.
+Package manager: pnpm 9. Node 22 (22.19 or newer).
 
 ```bash
 pnpm install
