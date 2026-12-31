@@ -170,7 +170,7 @@ Start with [Troubleshooting](docs/troubleshooting.md), which is organised by sym
 
 ## Contributing
 
-Portalgoo is a Next.js app and a worker in TypeScript, with the agent in Go. You need Node 22 (22.19 or newer) and pnpm 9:
+Portalgoo is a Next.js app and a worker in TypeScript, with the agent in Go. You need Node 26 and pnpm 12:
 
 ```bash
 pnpm install

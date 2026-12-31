@@ -20,7 +20,7 @@ Portalgoo: a self-hosted homelab dashboard (Next.js 16, shadcn/ui, Kysely, Go ag
 
 ## Commands
 
-Package manager: pnpm 9. Node 22 (22.19 or newer).
+Package manager: pnpm 12. Node 26. TypeScript 7 checks types (`tsc`); TypeScript 6 is installed as `typescript` because linting and Next.js still use it.
 
 ```bash
 pnpm install
