@@ -7,7 +7,7 @@
 import { defineIntegration, type Ctx, type SafeFetchInit } from '@portalgoo/core/integration'
 import { Agent } from 'undici'
 import { z } from 'zod'
-import { connected, endpoint, getJson } from '../src/lib'
+import { connected, endpoint, getJson, through } from '../src/lib'
 import { iconPath } from '../src/icons'
 
 const APP = 'Docker'
@@ -36,7 +36,7 @@ function target(url: string): { base: string; init: SafeFetchInit } {
   const socketPath = url.slice('unix://'.length)
   let agent = sockets.get(socketPath)
   if (!agent) sockets.set(socketPath, (agent = new Agent({ connect: { socketPath } })))
-  return { base: 'http://localhost', init: { dispatcher: agent } }
+  return { base: 'http://localhost', init: through(agent) }
 }
 
 const get = <S extends z.ZodType>(ctx: DockerCtx, path: string, schema: S, query?: Record<string, string>) => {

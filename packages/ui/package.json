@@ -14,14 +14,14 @@
   },
   "dependencies": {
     "@portalgoo/core": "workspace:*",
-    "recharts": "3.8.0"
+    "recharts": "3.11.3"
   },
   "peerDependencies": {
     "react": "^19"
   },
   "devDependencies": {
     "@types/react": "^19",
-    "react": "19.3.0",
+    "react": "19.3.1",
     "vitest": "^5.1.2",
     "typescript": "^5"
   }

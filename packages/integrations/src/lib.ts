@@ -3,7 +3,7 @@
  * checks, rates from counters, and TLS options for apps with self-signed certificates.
  */
 import { displayUrl, FetchError, type Ctx, type SafeFetchInit } from '@portalgoo/core/integration'
-import { Agent } from 'undici'
+import { Agent, fetch as undiciFetch, type Dispatcher } from 'undici'
 import { z } from 'zod'
 
 /** Joins a path onto a base URL, keeping any base path ("http://host/sonarr" + "api/v3/queue"). */
@@ -99,12 +99,18 @@ export const verifyTlsOption = z
   .default(true)
   .describe("Check the HTTPS certificate. Turn off for an app with a self-signed certificate you can't replace")
 
+/** Extra fetch init that sends a request through an undici dispatcher, with the fetch from the same undici. */
+export const through = (dispatcher: Dispatcher): SafeFetchInit => ({
+  dispatcher,
+  fetch: undiciFetch as unknown as typeof fetch,
+})
+
 let insecure: Agent | undefined
 /** Extra fetch init that skips certificate checks when `verifyTls` is false. */
 export function tlsInit(verifyTls: boolean): SafeFetchInit {
   if (verifyTls) return {}
   insecure ??= new Agent({ connect: { rejectUnauthorized: false } })
-  return { dispatcher: insecure }
+  return through(insecure)
 }
 
 /** Sums numbers, skipping nulls. */

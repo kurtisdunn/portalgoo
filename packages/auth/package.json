@@ -15,7 +15,7 @@
   "dependencies": {
     "@portalgoo/core": "workspace:*",
     "@portalgoo/db": "workspace:*",
-    "better-auth": "1.7.29",
-    "kysely": "^0.29.9"
+    "better-auth": "1.7.32",
+    "kysely": "^0.29.10"
   }
 }

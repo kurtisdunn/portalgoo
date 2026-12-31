@@ -16,10 +16,14 @@ import {
   ReferenceLine,
   ResponsiveContainer,
   Tooltip,
+  usePlotArea,
+  useXAxisScale,
+  useYAxisScale,
   XAxis,
   YAxis,
 } from 'recharts'
 import { formatBucket, formatTick, timeTicks, type RangeName, type TimeRow } from '../series'
+import { spreadLabels } from './labels'
 import { fmt, Legend, slotColor, slotOf, TooltipBody, type SeriesSpec } from './common'
 
 export interface Band {
@@ -71,6 +75,30 @@ function gapRuns(data: TimeRow[], keys: string[], step: number) {
   return runs
 }
 
+/** Each series' name beside its last point, moved apart where lines end close together. */
+function EndLabels({ data, series, stacked }: Pick<TimeChartProps, 'data' | 'series' | 'stacked'>) {
+  const x = useXAxisScale()
+  const y = useYAxisScale()
+  const plot = usePlotArea()
+  if (!x || !y || !plot) return null
+  const ends = series.flatMap((s, i) => {
+    const row = data.findLast((r) => r[s.key] != null)
+    if (!row) return []
+    const value = stacked ? series.slice(0, i + 1).reduce((t, b) => t + (row[b.key] ?? 0), 0) : row[s.key]!
+    const [px, py] = [x(row.ts), y(value)]
+    return px == null || py == null ? [] : [{ key: s.key, label: s.label, x: px, y: py }]
+  })
+  const ys = spreadLabels(
+    ends.map((e) => e.y),
+    { gap: 13, top: plot.y, bottom: plot.y + plot.height },
+  )
+  return ends.map((e, i) => (
+    <text key={e.key} x={e.x + 6} y={ys[i]} dy={4} fontSize={11} fill="var(--muted-foreground)">
+      {e.label}
+    </text>
+  ))
+}
+
 function Chart({ variant, ...p }: TimeChartProps & { variant: 'area' | 'line' }) {
   const gid = useId().replace(/:/g, '')
   const { data, series, range, format, unit } = p
@@ -91,10 +119,6 @@ function Chart({ variant, ...p }: TimeChartProps & { variant: 'area' | 'line' })
     : series.length > 1
       ? { top: 0.22, bottom: 0 }
       : { top: 0.4, bottom: 0 }
-  const lastIndex = (key: string) => {
-    for (let i = data.length - 1; i >= 0; i--) if (data[i]![key] != null) return i
-    return -1
-  }
 
   return (
     <div className="flex flex-col gap-2">
@@ -200,7 +224,6 @@ function Chart({ variant, ...p }: TimeChartProps & { variant: 'area' | 'line' })
             ))}
             {series.map((s, i) => {
               const color = slotColor(slotOf(s, i))
-              const li = lastIndex(s.key)
               const common = {
                 dataKey: s.key,
                 name: s.label,
@@ -210,23 +233,6 @@ function Chart({ variant, ...p }: TimeChartProps & { variant: 'area' | 'line' })
                 connectNulls: false,
                 dot: false,
                 activeDot: { r: 4, strokeWidth: 2, stroke: 'var(--card)', fill: color },
-                label: direct
-                  ? (props: { index?: number; x?: number | string; y?: number | string }) =>
-                      props.index === li ? (
-                        <text
-                          x={Number(props.x) + 6}
-                          y={Number(props.y)}
-                          dy={4}
-                          fontSize={11}
-                          fill="var(--muted-foreground)"
-                          key={`l${s.key}`}
-                        >
-                          {s.label}
-                        </text>
-                      ) : (
-                        <g key={`l${s.key}${props.index}`} />
-                      )
-                  : undefined,
               }
               return variant === 'area' ? (
                 <Area
@@ -252,6 +258,7 @@ function Chart({ variant, ...p }: TimeChartProps & { variant: 'area' | 'line' })
                 ifOverflow="visible"
               />
             ))}
+            {direct && <EndLabels data={data} series={series} stacked={p.stacked} />}
           </ComposedChart>
         </ResponsiveContainer>
       </div>

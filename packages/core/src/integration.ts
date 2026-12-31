@@ -333,10 +333,13 @@ export interface SafeFetchInit extends Omit<RequestInit, 'redirect' | 'signal' |
   maxBytes?: number
   signal?: AbortSignal
   /**
-   * An undici dispatcher, passed through to Node's fetch. Its one use: an `Agent` with `rejectUnauthorized: false`
-   * for apps with self-signed certificates, only behind an explicit `verifyTls: false` option the user sets.
+   * An undici dispatcher: an `Agent` for a unix socket, or one with `rejectUnauthorized: false` for apps with
+   * self-signed certificates, only behind an explicit `verifyTls: false` option the user sets. Pass undici's own
+   * `fetch` with it: the one built into Node only takes an `Agent` from the undici version inside that Node.
    */
   dispatcher?: unknown
+  /** The fetch that goes with `dispatcher`. A fetch given to `createSafeFetch` (tests) still wins. */
+  fetch?: typeof fetch
 }
 
 /** A response whose body has already been read (within the size limit). */
@@ -393,14 +396,15 @@ export interface SafeFetchOptions {
  * the point. Non-2xx answers are returned, not thrown; `fetchJson` throws on them.
  */
 export function createSafeFetch(defaults: SafeFetchOptions = {}): SafeFetch {
-  const base = defaults.fetch ?? fetch
   return async (input, init = {}) => {
     const {
       timeoutMs = defaults.timeoutMs ?? DEFAULT_TIMEOUT_MS,
       maxBytes = defaults.maxBytes ?? DEFAULT_MAX_BYTES,
       signal,
+      fetch: own,
       ...rest
     } = init
+    const base = defaults.fetch ?? own ?? fetch
     let url = new URL(input)
     const origin = url
     const shown = displayUrl(origin)
