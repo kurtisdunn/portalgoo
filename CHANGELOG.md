@@ -6,6 +6,10 @@ Write changes under **Unreleased** as they're made. `scripts/version.sh <version
 
 ## [Unreleased]
 
+### Fixed
+
+- Settings > Machines links to agent downloads that exist. 0.5.1 came out as Docker images only, because its macOS agent couldn't be built, so its links led nowhere. This release has the 0.5.1 fix and every download.
+
 ## [0.5.1] - 2026-12-31
 
 ### Fixed
