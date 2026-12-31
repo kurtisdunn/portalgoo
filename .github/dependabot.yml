@@ -3,6 +3,8 @@ updates:
   - package-ecosystem: npm
     directory: /
     schedule: { interval: weekly }
+    # pnpm refuses packages less than a day old, in case a release was hijacked.
+    cooldown: { default-days: 3 }
     groups:
       minor-and-patch: { update-types: [minor, patch] }
   # gopsutil v3 and golang.org/x/sys v0.20 are the last that build with Go 1.20 (the legacy macOS agent), so only
@@ -19,7 +21,7 @@ updates:
   - package-ecosystem: docker
     directory: /docker
     schedule: { interval: monthly }
-    # Node majors are moved by hand, with package.json and CI: the image gets pnpm from Corepack, which Node 25 dropped.
+    # Node majors are moved by hand, with package.json, @types/node and CI, and only to long-term releases.
     ignore:
       - dependency-name: node
         update-types: [version-update:semver-major]

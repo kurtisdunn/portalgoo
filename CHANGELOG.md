@@ -9,7 +9,7 @@ Write changes under **Unreleased** as they're made. `scripts/version.sh <version
 ### Changed
 
 - Updated the libraries Portalgoo is built on, including Next.js 16.5 and Better Auth 1.7.32.
-- Building from source needs Node 22.19 or newer. The Docker image already has it.
+- Runs on Node 26, supported until April 2029, in place of Node 22. The Docker image has it; building from source needs Node 26 and pnpm 12.
 
 ### Fixed
 

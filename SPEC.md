@@ -127,7 +127,7 @@ Pinned to versions current on 1 Dec 2026. Bump deliberately.
 | Database | Kysely 0.29 with `pg`, `mysql2`, `better-sqlite3` | One query builder and one migration set for all three, dialect picked at runtime |
 | Auth | Better Auth 1.7 | Email+password, OIDC, sessions; has a Kysely adapter for all three dialects |
 | Logging | pino (JSON lines) | Structured, levels, cheap |
-| Monorepo | pnpm 9 workspaces + Turborepo | Fast installs, cached builds |
+| Monorepo | pnpm 12 workspaces + Turborepo | Fast installs, cached builds |
 | Agent | Go (see [the agent](#the-host-agent) for the version split) | One static binary per platform |
 | Tests | Vitest, Playwright, Go's `testing` | |
 

@@ -4,7 +4,7 @@ Thanks for helping. Portalgoo is a pnpm monorepo: a Next.js app, a worker, share
 
 ## Set up
 
-Node 22 (22.19 or newer), pnpm 9, Docker (for the database tests) and Go (for the agent).
+Node 26, pnpm 12, Docker (for the database tests) and Go (for the agent).
 
 ```bash
 pnpm install

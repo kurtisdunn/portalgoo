@@ -22,8 +22,18 @@ export const status = (code: number, body = '') => new Response(body, { status: 
 /** Never answers; rejects when the request is aborted (the safe fetch's timeout). */
 export const hang: Handler = (req) =>
   new Promise((_, reject) => {
-    req.signal.addEventListener('abort', () => reject(req.signal.reason), { once: true })
+    waiting.add(req)
+    req.signal.addEventListener(
+      'abort',
+      () => {
+        waiting.delete(req)
+        reject(req.signal.reason)
+      },
+      { once: true },
+    )
   })
+/** Requests that hang. Node lets go of a Request nothing else holds, and then its signal never aborts. */
+const waiting = new Set<Request>()
 
 /**
  * A fetch answering from a table keyed by path ("/api/v3/queue/status") or method and path ("POST /api/auth/login").
