@@ -32,7 +32,7 @@ export interface InstallCommand {
  * package.sh stamp into the binaries and archives. PORTALGOO_AGENT_VERSION overrides it when an install serves a
  * different release.
  */
-export const AGENT_VERSION = '0.5.1'
+export const AGENT_VERSION = '0.5.2'
 
 export interface InstallOptions {
   version?: string

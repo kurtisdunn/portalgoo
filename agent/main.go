@@ -25,7 +25,7 @@ import (
 var stopCh = make(chan os.Signal, 1)
 
 // Set at build time with -ldflags "-X main.version=...".
-var version = "0.5.1"
+var version = "0.5.2"
 
 func main() {
 	cfgPath := flag.String("config", config.DefaultPath(), "config file")
